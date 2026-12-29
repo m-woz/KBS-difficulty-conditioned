@@ -1,0 +1,35 @@
+\begin{table}[!tbp]
+\centering
+\caption{Effect of the mechanism, copies in the batch minus weights in the loss, under four conditions: usual implementation, constant divisor of the loss (same expected gradient, Proposition~\ref{prop:limit}a), embedding without normalisation, and both. Difference: effect with minus effect without normalisation, both at the constant divisor. Mean over datasets, 90\% CI, uncorrected two-sided Wilcoxon $p$; corrected tests are given in the text and in Supplementary Section~S8.}
+\label{tab:cond}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lllrcrrcr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{KEEL (56)} & \multicolumn{3}{c}{Independent (23)} \\ \cmidrule(r){4-6}\cmidrule(l){7-9}
+Weights & Measure & Condition & mean & 90\% CI & $p$ & mean & 90\% CI & $p$ \\
+\midrule
+class level & F1($t_F$) & usual & $+.025$ & [$+.016$, $+.033$] & $<$.001 & $+.019$ & [$+.011$, $+.028$] & .001 \\
+ &  & constant divisor & $+.022$ & [$+.014$, $+.030$] & $<$.001 & $+.017$ & [$+.008$, $+.026$] & $<$.001 \\
+ &  & no normalisation & $+.002$ & [$-.002$, $+.006$] & .659 & $+.003$ & [$-.002$, $+.008$] & .520 \\
+ &  & both & $+.004$ & [$-.001$, $+.010$] & .203 & $+.003$ & [$-.002$, $+.007$] & .119 \\
+ &  & \emph{difference} & $+.018$ & [$+.010$, $+.026$] & .001 & $+.015$ & [$+.008$, $+.022$] & $<$.001 \\
+ & AP & usual & $+.007$ & [$+.002$, $+.012$] & .018 & $+.006$ & [$+.001$, $+.012$] & .121 \\
+ &  & constant divisor & $+.006$ & [$+.001$, $+.011$] & .370 & $+.008$ & [$+.003$, $+.013$] & .021 \\
+ &  & no normalisation & $-.006$ & [$-.010$, $-.002$] & .019 & $+.001$ & [$-.002$, $+.003$] & .643 \\
+ &  & both & $-.005$ & [$-.009$, $.000$] & .039 & $.000$ & [$-.002$, $+.002$] & .870 \\
+ &  & \emph{difference} & $+.010$ & [$+.004$, $+.016$] & .034 & $+.007$ & [$+.003$, $+.012$] & .014 \\
+\addlinespace[2pt]
+object level & F1($t_F$) & usual & $+.035$ & [$+.023$, $+.046$] & $<$.001 & $+.025$ & [$+.013$, $+.036$] & $<$.001 \\
+ &  & constant divisor & $+.035$ & [$+.020$, $+.050$] & $<$.001 & $+.021$ & [$+.010$, $+.032$] & .006 \\
+ &  & no normalisation & $+.008$ & [$+.003$, $+.013$] & .029 & $+.005$ & [$-.002$, $+.011$] & .075 \\
+ &  & both & $+.007$ & [$+.002$, $+.011$] & .036 & $+.004$ & [$-.002$, $+.009$] & .142 \\
+ &  & \emph{difference} & $+.029$ & [$+.014$, $+.043$] & .007 & $+.018$ & [$+.006$, $+.029$] & .033 \\
+ & AP & usual & $+.012$ & [$+.007$, $+.018$] & $<$.001 & $+.010$ & [$+.003$, $+.016$] & .028 \\
+ &  & constant divisor & $+.011$ & [$+.005$, $+.018$] & .007 & $+.012$ & [$+.006$, $+.019$] & .004 \\
+ &  & no normalisation & $-.004$ & [$-.008$, $.000$] & .076 & $+.004$ & [$.000$, $+.007$] & .045 \\
+ &  & both & $-.003$ & [$-.008$, $+.002$] & .099 & $+.004$ & [$+.001$, $+.008$] & .025 \\
+ &  & \emph{difference} & $+.014$ & [$+.007$, $+.022$] & $<$.001 & $+.008$ & [$+.003$, $+.013$] & .035 \\
+\bottomrule
+\end{tabular}
+\end{table}

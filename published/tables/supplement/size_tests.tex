@@ -1,0 +1,23 @@
+\begin{table}[H]
+\centering
+\caption{Tests for Table~\ref{tab:s-size}: change of the share of single-class runs in percentage points, number $n$ of datasets with a difference, and change of G-mean; exact two-sided $p$ with Holm correction over the four contrasts of a network. Right part of the shares: the 40 datasets with at least ten minority objects in every training part.}
+\label{tab:s-sizetests}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{one class, 56 datasets} & \multicolumn{3}{c}{one class, 40 datasets} & \multicolumn{2}{c}{G-mean} \\ \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-10}
+Network & Contrast & mean & $n$ & $p_H$ & mean & $n$ & $p_H$ & mean & $p_H$ \\
+\midrule
+wBCE & all $-$ 2/3 of the objects (same seed) & $-3.4$ & 44 & .254 & $-0.3$ & 29 & .857 & $+.043$ & .045 \\
+ & new $-$ same seed (all objects) & $+6.4$ & 29 & .008 & $+4.5$ & 16 & .268 & $-.059$ & .006 \\
+ & own steps $-$ steps of the inner models & $-16.1$ & 20 & $<$.001 & $-19.3$ & 18 & $<$.001 & $+.097$ & $<$.001 \\
+ & $K=3$ $-$ $K=10$ & $+5.0$ & 29 & .124 & $+5.5$ & 22 & .268 & $-.048$ & .045 \\
+\addlinespace[2pt]
+iw-BCE($\dt$) & all $-$ 2/3 of the objects (same seed) & $-15.7$ & 39 & $<$.001 & $-12.5$ & 25 & $<$.001 & $+.104$ & $<$.001 \\
+ & new $-$ same seed (all objects) & $+10.5$ & 29 & $<$.001 & $+8.2$ & 16 & .003 & $-.088$ & $<$.001 \\
+ & own steps $-$ steps of the inner models & $-2.9$ & 11 & .002 & $-4.0$ & 11 & .003 & $-.004$ & .540 \\
+ & $K=3$ $-$ $K=10$ & $+0.9$ & 19 & .568 & $+1.7$ & 14 & .324 & $-.027$ & .007 \\
+\bottomrule
+\end{tabular}
+\end{table}

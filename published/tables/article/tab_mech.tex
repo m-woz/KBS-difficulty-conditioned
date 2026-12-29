@@ -1,0 +1,45 @@
+\begin{table}[!tbp]
+\centering
+\caption{Paired differences between pipelines. 90\% CI: $t$ interval of the mean over datasets, the one used by the equivalence test; $p_H$: Wilcoxon test with Holm correction within the family of comparisons; $p_{\mathrm{eq}}$: equivalence test (TOST) with margins 0.01 for AUC and 0.02 otherwise; family mean: mean over source families with cluster-bootstrap interval. Effect sizes and win counts are in Supplementary Section~S8.}
+\label{tab:mech}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrcrrc@{\hspace{10pt}}rrr@{}}
+\toprule
+ & \multicolumn{5}{c}{KEEL (56 datasets, 14 families)} & \multicolumn{3}{c}{Independent (23 tasks)} \\ \cmidrule(r){2-6}\cmidrule(l){7-9}
+Difference & mean & 90\% CI & $p_H$ & $p_{\mathrm{eq}}$ & family mean [95\% CI] & mean & $p_H$ & $p_{\mathrm{eq}}$ \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Allocation: object level minus class level}} \\
+\multicolumn{9}{@{}l}{iw-BCE($\dt$) $-$ iw-BCE(uniform)} \\
+\quad AUC & $-.001$ & [$-.004$, $+.001$] & $>$.99 & $<$.001 & $-.002$ [$-.004$, $+.001$] & $.000$ & $>$.99 & $<$.001 \\
+\quad AP & $-.010$ & [$-.015$, $-.006$] & .009 & $<$.001 & $-.007$ [$-.012$, $-.001$] & $-.006$ & .099 & $<$.001 \\
+\quad F1($t_F$) & $-.009$ & [$-.015$, $-.003$] & .344 & .002 & $-.009$ [$-.017$, $-.002$] & $-.006$ & $>$.99 & .020 \\
+\multicolumn{9}{@{}l}{iw-loss($\dt$) $-$ wBCE} \\
+\quad AUC & $-.001$ & [$-.003$, $+.002$] & $>$.99 & $<$.001 & $-.003$ [$-.005$, $.000$] & $-.001$ & $>$.99 & $<$.001 \\
+\quad AP & $-.015$ & [$-.022$, $-.008$] & .042 & .124 & $-.015$ [$-.023$, $-.007$] & $-.009$ & .286 & .003 \\
+\quad F1($t_F$) & $-.019$ & [$-.027$, $-.011$] & .002 & .421 & $-.021$ [$-.037$, $-.007$] & $-.012$ & $>$.99 & .200 \\
+\addlinespace[3pt]
+\multicolumn{9}{@{}l}{\emph{Mechanism: copies in the batch minus weights in the loss}} \\
+\multicolumn{9}{@{}l}{iw-BCE(uniform) $-$ wBCE} \\
+\quad AUC & $+.008$ & [$+.004$, $+.013$] & .021 & .255 & $+.007$ [$+.001$, $+.013$] & $+.002$ & $>$.99 & $<$.001 \\
+\quad AP & $+.007$ & [$+.002$, $+.012$] & .127 & $<$.001 & $+.004$ [$-.005$, $+.012$] & $+.006$ & $>$.99 & $<$.001 \\
+\quad F1($t_F$) & $+.025$ & [$+.016$, $+.033$] & $<$.001 & .806 & $+.016$ [$+.005$, $+.025$] & $+.019$ & .010 & .453 \\
+\multicolumn{9}{@{}l}{iw-BCE($\dt$) $-$ iw-loss($\dt$)} \\
+\quad AUC & $+.008$ & [$+.004$, $+.012$] & .090 & .183 & $+.008$ [$+.001$, $+.015$] & $+.002$ & .738 & $<$.001 \\
+\quad AP & $+.012$ & [$+.007$, $+.018$] & .013 & .014 & $+.012$ [$+.003$, $+.024$] & $+.010$ & .358 & .005 \\
+\quad F1($t_F$) & $+.035$ & [$+.023$, $+.046$] & $<$.001 & .981 & $+.028$ [$+.011$, $+.046$] & $+.025$ & $<$.001 & .762 \\
+\addlinespace[3pt]
+\multicolumn{9}{@{}l}{\emph{Ordering: the same weights assigned differently}} \\
+\multicolumn{9}{@{}l}{iw-BCE($\dt$) $-$ iw-BCE(shuffled $\dt$)} \\
+\quad AUC & $.000$ & [$-.003$, $+.003$] & $>$.99 & $<$.001 & $.000$ [$-.003$, $+.003$] & $+.001$ & $>$.99 & $<$.001 \\
+\quad AP & $-.011$ & [$-.015$, $-.006$] & .013 & $<$.001 & $-.007$ [$-.013$, $.000$] & $-.006$ & .402 & $<$.001 \\
+\quad G($t_G$) & $+.026$ & [$+.014$, $+.039$] & .004 & .812 & $+.012$ [$-.005$, $+.030$] & $+.018$ & .962 & .432 \\
+\quad F1($t_F$) & $+.001$ & [$-.005$, $+.007$] & $>$.99 & $<$.001 & $+.001$ [$-.008$, $+.011$] & $+.006$ & $>$.99 & .009 \\
+\multicolumn{9}{@{}l}{iw-BCE($\dt$) $-$ iw-BCE(reversed $\dt$)} \\
+\quad AUC & $.000$ & [$-.003$, $+.004$] & $>$.99 & $<$.001 & $-.001$ [$-.004$, $+.003$] & $+.002$ & $>$.99 & $<$.001 \\
+\quad AP & $-.021$ & [$-.027$, $-.015$] & $<$.001 & .591 & $-.014$ [$-.023$, $-.006$] & $-.006$ & $>$.99 & $<$.001 \\
+\quad G($t_G$) & $+.039$ & [$+.020$, $+.058$] & .009 & .947 & $+.015$ [$-.010$, $+.040$] & $+.015$ & .352 & .308 \\
+\quad F1($t_F$) & $-.010$ & [$-.017$, $-.002$] & .507 & .013 & $-.010$ [$-.018$, $-.001$] & $-.005$ & $>$.99 & .014 \\
+\bottomrule
+\end{tabular}
+\end{table}

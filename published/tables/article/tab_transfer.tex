@@ -1,0 +1,34 @@
+\begin{table}[!tbp]
+\centering
+\caption{Thresholds chosen for G-mean: share of runs in which all test objects get the same label (one class, \%) and G-mean, means of the four networks of the design with the constant divisor; AP and AUC of the refitted models for the three collections in brackets. Results per network and tests are in Supplementary Section~S15.}
+\label{tab:transfer}
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{KEEL (56)} & \multicolumn{2}{c}{Independent (23)} & \multicolumn{2}{c}{New (83)} \\ \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Model and rule & one class & G & one class & G & one class & G \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Unit-length embedding, learned head} (AP .513, .731, .566; AUC .845, .906, .792)} \\
+\quad refitted, common $t_G$ (rule A) & 9.3 & .644 & 3.7 & .820 & 5.1 & .688 \\
+\quad refitted, threshold of scikit-learn & 4.8 & .662 & 0.7 & .837 & 1.1 & .707 \\
+\quad refitted, $t_q$ on the cosine scale $\kappa$ & 3.3 & .703 & 1.1 & .837 & 1.4 & .713 \\
+\quad refitted; vote B if $t_G$ is outside $(L,U]$ & 0.6 & .706 & 0.1 & .848 & 0.2 & .720 \\
+\quad three refitted, vote with $t_G$ (rule R) & 6.8 & .669 & 2.5 & .835 & 3.3 & .706 \\
+\quad three refitted, vote with $t_q$ & 1.3 & .740 & 0.3 & .856 & 0.5 & .735 \\
+\quad inner models, single, $t_G$ ($I$) & 5.7 & .673 & 1.0 & .835 & 2.2 & .706 \\
+\quad inner models, vote with $t_G$ (rule B) & 0.8 & .741 & 0.0 & .860 & 0.0 & .740 \\
+\quad inner models, vote with own $t_k$ (rule C) & 0.5 & .754 & 0.0 & .863 & 0.0 & .746 \\
+\addlinespace[2pt]
+\multicolumn{7}{@{}l}{\emph{Unit-length embedding, head with a fixed scale} (AP .520, .732, .570; AUC .853, .911, .800)} \\
+\quad refitted, common $t_G$ (rule A) & 2.0 & .726 & 0.4 & .850 & 0.6 & .729 \\
+\quad inner models, vote with $t_G$ (rule B) & 0.5 & .761 & 0.0 & .865 & 0.0 & .747 \\
+\addlinespace[2pt]
+\multicolumn{7}{@{}l}{\emph{No normalisation} (AP .505, .735, .575; AUC .823, .897, .796)} \\
+\quad refitted, common $t_G$ (rule A) & 0.3 & .735 & 0.0 & .853 & 0.0 & .737 \\
+\quad refitted, threshold of scikit-learn & 3.8 & .646 & 0.4 & .837 & 0.3 & .709 \\
+\quad inner models, vote with $t_G$ (rule B) & 0.3 & .735 & 0.0 & .854 & 0.0 & .741 \\
+\quad inner models, vote with own $t_k$ (rule C) & 0.4 & .729 & 0.0 & .853 & 0.0 & .741 \\
+\bottomrule
+\end{tabular}
+\end{table}

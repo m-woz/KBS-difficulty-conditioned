@@ -1,0 +1,29 @@
+\begin{table}[H]
+\centering
+\caption{Advantage of copies over loss weights in F1 under the rules for the threshold (names as in Table~\ref{tab:s-confrules}), constant divisor: mean over datasets and exact two-sided $p$ without correction.}
+\label{tab:s-confmech}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{KEEL (56)} & \multicolumn{2}{c}{Independent (23)} & \multicolumn{2}{c}{New tasks (83)} \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Rule & Weights & mean & $p$ & mean & $p$ & mean & $p$ \\
+\midrule
+refitted, $t$ & class & $+.022$ & $<$.001 & $+.017$ & $<$.001 & $+.009$ & .059 \\
+ & object & $+.035$ & $<$.001 & $+.021$ & .006 & $+.009$ & .174 \\
+refitted, $t_q$ & class & $+.011$ & .178 & $+.016$ & .002 & $+.005$ & .364 \\
+ & object & $+.020$ & $<$.001 & $+.009$ & .126 & $+.008$ & $>$.99 \\
+$\times3$, $t$ & class & $+.011$ & .040 & $+.008$ & .014 & $+.010$ & .167 \\
+ & object & $+.018$ & .029 & $+.004$ & .345 & $+.006$ & .502 \\
+$\times3$, $t_q$ & class & $+.001$ & .546 & $+.014$ & .007 & $+.002$ & .683 \\
+ & object & $+.009$ & .049 & $+.007$ & .659 & $+.005$ & .791 \\
+vote, $t$ & class & $+.002$ & .958 & $+.005$ & .731 & $+.002$ & .848 \\
+ & object & $+.013$ & $<$.001 & $+.009$ & .151 & $+.005$ & .791 \\
+vote, $t_k$ & class & $+.003$ & .275 & $+.009$ & .065 & $+.002$ & .766 \\
+ & object & $+.008$ & $<$.001 & $+.009$ & .092 & $+.004$ & .353 \\
+\addlinespace[2pt]
+no normalisation, $t$ & class & $+.004$ & .203 & $+.003$ & .119 & $.000$ & .826 \\
+ & object & $+.007$ & .036 & $+.004$ & .142 & $+.002$ & .459 \\
+\bottomrule
+\end{tabular}
+\end{table}

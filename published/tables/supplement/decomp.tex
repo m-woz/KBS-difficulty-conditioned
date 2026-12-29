@@ -1,0 +1,22 @@
+\begin{table}[H]
+\centering
+\caption{Decomposition of differences in G($t_G$) by run (fold and seed): contribution of the runs in which at least one of the two models labels all objects as one class (failure) and of the remaining, common runs; mean G($t_G$) of both pipelines in the common runs.}
+\label{tab:s-decomp}
+\scriptsize
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Data & Difference & total & failure & common runs & share common (\%) & first & second \\
+\midrule
+KEEL & iw-BCE($\dt$) $-$ iw-BCE(shuffled $\dt$) & $+0.026$ & $+0.024$ & $+0.003$ & 89.2 & 0.691 & 0.688 \\
+ & iw-BCE($\dt$) $-$ iw-BCE(reversed $\dt$) & $+0.039$ & $+0.035$ & $+0.004$ & 87.7 & 0.689 & 0.685 \\
+ & iw-BCE($\dt$) $-$ iw-BCE(uniform) & $+0.012$ & $+0.012$ & $+0.001$ & 90.8 & 0.693 & 0.692 \\
+ & iw-BCE(uniform) $-$ wBCE & $+0.001$ & $+0.025$ & $-0.024$ & 86.0 & 0.696 & 0.724 \\
+ & iw-BCE($\dt$) $-$ iw-loss($\dt$) & $+0.019$ & $+0.043$ & $-0.024$ & 86.2 & 0.698 & 0.726 \\
+Ind. & iw-BCE($\dt$) $-$ iw-BCE(shuffled $\dt$) & $+0.018$ & $+0.020$ & $-0.003$ & 94.8 & 0.849 & 0.852 \\
+ & iw-BCE($\dt$) $-$ iw-BCE(reversed $\dt$) & $+0.015$ & $+0.011$ & $+0.003$ & 95.5 & 0.850 & 0.846 \\
+ & iw-BCE($\dt$) $-$ iw-BCE(uniform) & $+0.001$ & $+0.001$ & $-0.001$ & 96.8 & 0.851 & 0.851 \\
+ & iw-BCE(uniform) $-$ wBCE & $+0.016$ & $+0.022$ & $-0.006$ & 93.8 & 0.852 & 0.858 \\
+ & iw-BCE($\dt$) $-$ iw-loss($\dt$) & $+0.012$ & $+0.017$ & $-0.006$ & 94.8 & 0.851 & 0.857 \\
+\bottomrule
+\end{tabular}
+\end{table}

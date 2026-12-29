@@ -1,0 +1,47 @@
+\begin{table}[H]
+\centering
+\caption{Results of all pipelines. Means over datasets (10 folds, 3 seeds). G: G-mean; 0.5: default threshold; chosen threshold: G at $t_G$ and F1 at $t_F$, both from inner cross-validation; fail: share of the fold--seed runs (\%) in which $t_G$ labels all objects as one class; cw: class weights. Best value in bold.}
+\label{tab:s-main}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{\hspace{8pt}}rrrr@{}}
+\toprule
+ & \multicolumn{7}{c}{KEEL (56)} & \multicolumn{4}{c}{Independent (23)} \\ \cmidrule(r){2-8}\cmidrule(l){9-12}
+ & & & \multicolumn{2}{c}{0.5} & \multicolumn{3}{c}{chosen threshold} & & & \multicolumn{2}{c}{chosen} \\ \cmidrule(lr){4-5}\cmidrule(lr){6-8}\cmidrule(l){11-12}
+Pipeline & AUC & AP & G & F1 & G & F1 & fail & AUC & AP & F1 & fail \\
+\midrule
+plain & .819 & .495 & .490 & .409 & .457 & .404 & 36.6 & .894 & .723 & .695 & 5.8 \\
+wBCE & .840 & .516 & .688 & .486 & .648 & .465 & 10.5 & .905 & .732 & .701 & 4.8 \\
+iw-loss($\dt$) & .840 & .501 & .687 & .478 & .643 & .446 & 11.3 & .904 & .723 & .689 & 3.9 \\
+iw-BCE(uniform) & .849 & .524 & .661 & .496 & .649 & \textbf{.490} & 6.2 & .907 & .738 & .720 & 2.2 \\
+iw-BCE($\dt$) & .848 & .514 & .659 & .494 & .662 & .481 & 4.8 & .906 & .732 & .714 & 1.9 \\
+iw-BCE(shuffled $\dt$) & .848 & .524 & .659 & .499 & .635 & .480 & 7.6 & .905 & .739 & .708 & 4.2 \\
+iw-BCE(reversed $\dt$) & .847 & \textbf{.535} & .658 & \textbf{.507} & .623 & \textbf{.490} & 9.2 & .904 & .738 & .719 & 3.0 \\
+iw-BCE(kNN) & .848 & .517 & .661 & .495 & .665 & .486 & 4.2 & .906 & .731 & .713 & 2.3 \\
+\addlinespace[2pt]
+Gauss($\dt$) & .847 & .512 & .658 & .493 & .660 & .482 & 4.4 &  &  &  &  \\
+MVGen-adv & .847 & .513 & .661 & .495 & .661 & .484 & 4.3 &  &  &  &  \\
+\addlinespace[2pt]
+SMOTE$\to$net & .843 & .520 & .648 & .492 & .635 & .480 & 5.5 & .905 & .739 & .717 & 2.2 \\
+RB-CCR$\to$net & .837 & .474 & .739 & .403 & .702 & .383 & 5.3 &  &  &  &  \\
+\addlinespace[2pt]
+Focal & .843 & .521 & .670 & .488 & .631 & .469 & 14.0 &  &  &  &  \\
+LA & .838 & .517 & .675 & .497 & .645 & .456 & 9.8 & .904 & .737 & .702 & 3.3 \\
+LDAM-DRW & .813 & .478 & .696 & .473 & .645 & .434 & 9.5 & .893 & .712 & .684 & 5.2 \\
+CB & .842 & .524 & .667 & .491 & .614 & .461 & 14.0 &  &  &  &  \\
+\addlinespace[2pt]
+RF & .861 & .530 & .430 & .361 & .775 & .481 & 0.1 &  &  &  &  \\
+RF (cw) & \textbf{.867} & .533 & .413 & .349 & \textbf{.785} & .488 & 0.0 & .926 & \textbf{.773} & \textbf{.745} & 0.0 \\
+iw-RF($\dt$) & .866 & .531 & .397 & .335 & .784 & .487 & 0.1 &  &  &  &  \\
+SMOTE$\to$RF & .865 & .516 & .615 & .466 & .782 & .469 & 0.2 & \textbf{.927} & .772 & .744 & 0.0 \\
+RB-CCR$\to$RF & .859 & .506 & .700 & .451 & .740 & .439 & 1.8 &  &  &  &  \\
+\addlinespace[2pt]
+SVM & .838 & .531 & .331 & .284 & .757 & \textbf{.490} & 0.0 &  &  &  &  \\
+SMOTE$\to$SVM & .852 & .509 & .704 & .471 & .764 & .472 & 0.2 &  &  &  &  \\
+RB-CCR$\to$SVM & .842 & .482 & \textbf{.744} & .394 & .720 & .423 & 0.9 &  &  &  &  \\
+\addlinespace[2pt]
+LightGBM & .850 & .505 & .481 & .394 & .757 & .459 & 0.4 &  &  &  &  \\
+LightGBM (cw) & .850 & .503 & .519 & .420 & .754 & .456 & 0.3 & .920 & .767 & .740 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

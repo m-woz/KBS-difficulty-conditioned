@@ -1,0 +1,32 @@
+\begin{table}[H]
+\centering
+\caption{Check without labels: share of the runs with $t_G\le L$ or $t_G>U$ (flagged), and the rule that replaces $t_G$ by the vote in flagged runs only (checked), between the transferred threshold and the vote. Right: mean share of the majority test objects with $\kappa+1$ below 0.001, 0.01 and 0.1. $^{c}$: constant divisor of the loss.}
+\label{tab:s-guard}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+ & & flagged & \multicolumn{3}{c}{one class (\%)} & \multicolumn{3}{c}{G-mean} & \multicolumn{3}{c}{majority near the bound (\%)} \\ \cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-12}
+Data & Network & (\%) & $t_G$ & checked & vote & $t_G$ & checked & vote & $<$.001 & $<$.01 & $<$.1 \\
+\midrule
+KEEL & wBCE$^{c}$ & 12.6 & 13.4 & 0.8 & 0.5 & .633 & .725 & .753 & 51.1 & 80.3 & 89.6 \\
+ & iw-loss($\dt$)$^{c}$ & 13.0 & 13.6 & 0.7 & 0.5 & .628 & .722 & .751 & 52.4 & 80.5 & 89.2 \\
+ & iw-BCE(uniform)$^{c}$ & 5.2 & 5.7 & 0.5 & 0.4 & .652 & .690 & .755 & 65.8 & 85.4 & 91.6 \\
+ & iw-BCE($\dt$)$^{c}$ & 4.1 & 4.3 & 0.2 & 0.5 & .662 & .692 & .755 & 67.9 & 86.1 & 91.7 \\
+ & iw-BCE(shuffled $\dt$)$^{c}$ & 7.3 & 7.7 & 0.4 & 0.4 & .631 & .688 & .754 & 66.5 & 86.3 & 92.0 \\
+ & iw-BCE(reversed $\dt$)$^{c}$ & 9.7 & 10.0 & 0.3 & 0.4 & .615 & .689 & .755 & 66.8 & 86.9 & 92.6 \\
+ & iw-BCE(reversed $\dt$, gate)$^{c}$ & 10.4 & 10.8 & 0.4 & 0.4 & .606 & .687 & .754 & 66.0 & 86.3 & 92.5 \\
+ & LA & 8.7 & 9.8 & 1.1 & 0.2 & .645 & .707 & .751 & 44.0 & 76.1 & 89.8 \\
+ & Focal & 13.0 & 14.0 & 1.0 & 0.3 & .631 & .724 & .751 & 30.0 & 71.7 & 87.9 \\
+\addlinespace[2pt]
+Ind. & wBCE$^{c}$ & 4.9 & 5.1 & 0.1 & 0.0 & .809 & .849 & .863 & 63.5 & 82.1 & 89.6 \\
+ & iw-loss($\dt$)$^{c}$ & 5.4 & 5.4 & 0.0 & 0.0 & .807 & .851 & .863 & 64.1 & 82.1 & 89.1 \\
+ & iw-BCE(uniform)$^{c}$ & 2.2 & 2.3 & 0.1 & 0.0 & .831 & .846 & .865 & 69.5 & 84.8 & 90.8 \\
+ & iw-BCE($\dt$)$^{c}$ & 1.9 & 1.9 & 0.0 & 0.0 & .832 & .845 & .863 & 71.6 & 84.5 & 90.3 \\
+ & iw-BCE(shuffled $\dt$)$^{c}$ & 3.0 & 3.0 & 0.0 & 0.0 & .823 & .847 & .865 & 69.0 & 84.4 & 91.0 \\
+ & iw-BCE(reversed $\dt$)$^{c}$ & 3.6 & 3.6 & 0.0 & 0.0 & .815 & .843 & .864 & 68.6 & 84.3 & 91.3 \\
+ & iw-BCE(reversed $\dt$, gate)$^{c}$ & 4.2 & 4.2 & 0.0 & 0.0 & .808 & .841 & .864 & 68.9 & 84.4 & 91.2 \\
+ & LA & 3.2 & 3.3 & 0.1 & 0.0 & .820 & .845 & .862 & 56.1 & 78.7 & 89.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

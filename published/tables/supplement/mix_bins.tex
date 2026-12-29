@@ -1,0 +1,59 @@
+\begin{table}[H]
+\centering
+\caption{Networks on mixtures by interval of the true balanced posterior, means over eight mixtures, four sizes $N$ and five repetitions. Slope of the network log-odds on $\operatorname{logit}u$ and on $\log\psi(u)$; standard deviation of the residuals from the monotone fit and its ratio to equal multiplicities (geometric mean); share (\%) of the majority objects ranked above a minority object of the interval and its change; contribution of the interval to the change of AP, i.e.\ the sum over the minority objects of the interval of the change in precision at their scores, divided by the number of all minority objects. In two of the eight mixtures no object has $u>0.975$: the contribution is then zero, while slopes, residuals and shares are averaged over the other six. The contributions add up to the change of AP for every single network.}
+\label{tab:s-mixbins}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lllrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{slope on} & \multicolumn{2}{c}{residual} & \multicolumn{2}{c}{majority above} & \\ \cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Embedding & Allocation & Interval & $\operatorname{logit}u$ & $\log\psi$ & SD & ratio & share & change & $\Delta$AP \\
+\midrule
+no normalisation & difficulty & $u\le0.5$ & 9.41 & 9.41 & 21.30 & 1.54 & 31.1 & $-.31$ & $-.0003$ \\
+ &  & $0.5<u\le0.75$ & 3.02 & 7.59 & 4.51 & 1.06 & 14.5 & $-.30$ & $-.0028$ \\
+ &  & $0.75<u\le0.975$ & 1.26 & 6.07 & 2.34 & .90 & 6.3 & $+1.57$ & $-.0404$ \\
+ &  & $u>0.975$ & .98 & .98 & 1.12 & .80 & 1.7 & $+1.06$ & $-.0274$ \\
+ &  & \emph{sum} &  &  &  &  &  &  & $-.0709$ \\
+\addlinespace[2pt]
+ & reversed & $u\le0.5$ & 3.83 & 3.83 & 8.66 & .54 & 30.9 & $-.55$ & $+.0002$ \\
+ &  & $0.5<u\le0.75$ & 2.33 & 1.94 & 2.86 & .75 & 14.6 & $-.21$ & $+.0007$ \\
+ &  & $0.75<u\le0.975$ & 2.19 & 1.50 & 1.93 & 1.01 & 4.3 & $-.38$ & $+.0120$ \\
+ &  & $u>0.975$ & 2.23 & 2.23 & 1.33 & 1.30 & 0.4 & $-.20$ & $+.0079$ \\
+ &  & \emph{sum} &  &  &  &  &  &  & $+.0208$ \\
+\addlinespace[2pt]
+ & shuffled & $u\le0.5$ & 5.51 & 5.51 & 12.26 & .85 & 31.2 & $-.22$ & $+.0001$ \\
+ &  & $0.5<u\le0.75$ & 2.73 & 2.73 & 3.61 & .99 & 14.9 & $+.07$ & $-.0003$ \\
+ &  & $0.75<u\le0.975$ & 1.79 & 1.79 & 2.14 & 1.07 & 4.8 & $+.10$ & $-.0031$ \\
+ &  & $u>0.975$ & 1.65 & 1.65 & 1.28 & 1.18 & 0.7 & $+.03$ & $-.0008$ \\
+ &  & \emph{sum} &  &  &  &  &  &  & $-.0041$ \\
+\addlinespace[2pt]
+ & equal & $u\le0.5$ & 7.00 & 7.00 & 15.62 & 1.00 & 31.4 & $.00$ & $.0000$ \\
+ &  & $0.5<u\le0.75$ & 2.99 & 2.99 & 4.11 & 1.00 & 14.8 & $.00$ & $.0000$ \\
+ &  & $0.75<u\le0.975$ & 1.82 & 1.82 & 2.26 & 1.00 & 4.7 & $.00$ & $.0000$ \\
+ &  & $u>0.975$ & 1.52 & 1.52 & 1.14 & 1.00 & 0.6 & $.00$ & $.0000$ \\
+\addlinespace[2pt]
+unit length & difficulty & $u\le0.5$ & .24 & .24 & .99 & 1.28 & 32.8 & $-.86$ & $-.0003$ \\
+ &  & $0.5<u\le0.75$ & 1.29 & 3.20 & 1.53 & 1.03 & 14.8 & $-.57$ & $-.0031$ \\
+ &  & $0.75<u\le0.975$ & .56 & 2.60 & .91 & .76 & 6.3 & $+1.79$ & $-.0482$ \\
+ &  & $u>0.975$ & .24 & .24 & .29 & 1.01 & 2.2 & $+1.62$ & $-.0340$ \\
+ &  & \emph{sum} &  &  &  &  &  &  & $-.0856$ \\
+\addlinespace[2pt]
+ & reversed & $u\le0.5$ & .17 & .17 & .56 & .72 & 34.0 & $+.39$ & $.0000$ \\
+ &  & $0.5<u\le0.75$ & 1.36 & 1.15 & 1.14 & .85 & 15.5 & $+.12$ & $+.0007$ \\
+ &  & $0.75<u\le0.975$ & 1.59 & 1.07 & 1.02 & 1.11 & 4.3 & $-.27$ & $+.0102$ \\
+ &  & $u>0.975$ & .43 & .43 & .38 & 1.27 & 0.4 & $-.17$ & $+.0070$ \\
+ &  & \emph{sum} &  &  &  &  &  &  & $+.0179$ \\
+\addlinespace[2pt]
+ & shuffled & $u\le0.5$ & .20 & .20 & .75 & .97 & 33.0 & $-.66$ & $+.0002$ \\
+ &  & $0.5<u\le0.75$ & 1.40 & 1.40 & 1.37 & 1.05 & 15.4 & $-.01$ & $-.0002$ \\
+ &  & $0.75<u\le0.975$ & 1.14 & 1.14 & 1.03 & 1.08 & 4.7 & $+.14$ & $-.0035$ \\
+ &  & $u>0.975$ & .38 & .38 & .37 & 1.24 & 0.7 & $+.07$ & $-.0014$ \\
+ &  & \emph{sum} &  &  &  &  &  &  & $-.0048$ \\
+\addlinespace[2pt]
+ & equal & $u\le0.5$ & .20 & .20 & .77 & 1.00 & 33.6 & $.00$ & $.0000$ \\
+ &  & $0.5<u\le0.75$ & 1.45 & 1.45 & 1.40 & 1.00 & 15.4 & $.00$ & $.0000$ \\
+ &  & $0.75<u\le0.975$ & 1.11 & 1.11 & 1.00 & 1.00 & 4.5 & $.00$ & $.0000$ \\
+ &  & $u>0.975$ & .31 & .31 & .28 & 1.00 & 0.6 & $.00$ & $.0000$ \\
+\bottomrule
+\end{tabular}
+\end{table}

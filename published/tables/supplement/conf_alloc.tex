@@ -1,0 +1,30 @@
+\begin{table}[H]
+\centering
+\caption{New tasks: difficulty against class-level weights, both mechanisms, constant divisor. Mean over 83 tasks, 95\% CI, tasks with a positive/negative difference, exact two-sided $p$ without correction (secondary comparisons of the protocol); means on KEEL and the independent tasks for comparison.}
+\label{tab:s-confalloc}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllrcrrrr@{}}
+\toprule
+Embedding & Measure & Comparison & mean & 95\% CI & $+/-$ & $p$ & KEEL & Ind. \\
+\midrule
+unit length & AP & copies: $\dt$ $-$ uniform & $-.0058$ & [$-.0086$, $-.0030$] & 24/54 & $<$.001 & $-.0103$ & $-.0050$ \\
+ &  & loss: $\dt$ $-$ class & $-.0092$ & [$-.0149$, $-.0035$] & 29/51 & $<$.001 & $-.0159$ & $-.0095$ \\
+ & AUC & copies: $\dt$ $-$ uniform & $-.0011$ & [$-.0023$, $+.0001$] & 27/50 & .025 & $+.0017$ & $-.0017$ \\
+ &  & loss: $\dt$ $-$ class & $-.0011$ & [$-.0028$, $+.0005$] & 34/44 & .149 & $-.0024$ & $-.0016$ \\
+ & TPR at 0.5 & copies: $\dt$ $-$ uniform & $+.0036$ & [$-.0011$, $+.0083$] & 42/34 & .254 & $+.0050$ & $+.0006$ \\
+ &  & loss: $\dt$ $-$ class & $+.0084$ & [$+.0037$, $+.0131$] & 51/27 & .001 & $+.0052$ & $+.0037$ \\
+ & FPR at 0.5 & copies: $\dt$ $-$ uniform & $+.0082$ & [$+.0036$, $+.0129$] & 46/31 & .003 & $+.0031$ & $+.0035$ \\
+ &  & loss: $\dt$ $-$ class & $+.0120$ & [$+.0069$, $+.0171$] & 55/23 & $<$.001 & $+.0064$ & $+.0038$ \\
+\addlinespace[2pt]
+no normalisation & AP & copies: $\dt$ $-$ uniform & $-.0029$ & [$-.0053$, $-.0005$] & 27/52 & .004 & $-.0053$ & $-.0052$ \\
+ &  & loss: $\dt$ $-$ class & $-.0028$ & [$-.0052$, $-.0004$] & 33/45 & .026 & $-.0069$ & $-.0093$ \\
+ & AUC & copies: $\dt$ $-$ uniform & $-.0003$ & [$-.0010$, $+.0003$] & 29/50 & .202 & $-.0004$ & $-.0005$ \\
+ &  & loss: $\dt$ $-$ class & $-.0002$ & [$-.0008$, $+.0004$] & 38/40 & .797 & $-.0007$ & $-.0013$ \\
+ & TPR at 0.5 & copies: $\dt$ $-$ uniform & $+.0045$ & [$+.0005$, $+.0084$] & 40/36 & .108 & $-.0047$ & $+.0010$ \\
+ &  & loss: $\dt$ $-$ class & $+.0055$ & [$+.0012$, $+.0098$] & 47/29 & .025 & $-.0017$ & $+.0015$ \\
+ & FPR at 0.5 & copies: $\dt$ $-$ uniform & $+.0071$ & [$+.0025$, $+.0117$] & 49/29 & .003 & $+.0001$ & $+.0021$ \\
+ &  & loss: $\dt$ $-$ class & $+.0093$ & [$+.0045$, $+.0142$] & 54/24 & $<$.001 & $+.0015$ & $+.0032$ \\
+\bottomrule
+\end{tabular}
+\end{table}

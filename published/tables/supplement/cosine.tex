@@ -1,0 +1,33 @@
+\begin{table}[H]
+\centering
+\caption{Threshold on the cosine scale, $t_q$, against the other rules. One class: share of runs (\%) labelled entirely as minority or majority; $p_H$: one-sided Wilcoxon tests of $t_q$ against $t_G$ (fewer single-class runs, higher G-mean), Holm within a group of networks. $^{c}$: constant divisor of the loss.}
+\label{tab:s-cos}
+\tiny
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llrrrrrrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{6}{c}{one class (\%)} & \multicolumn{6}{c}{G-mean} & \multicolumn{3}{c}{F1} \\ \cmidrule(lr){3-8}\cmidrule(lr){9-14}\cmidrule(l){15-17}
+ & & \multicolumn{2}{c}{$t_G$} & \multicolumn{2}{c}{$t_q$} & & & & & & no & & & & & \\
+Data & Network & min. & maj. & min. & maj. & $p_H$ & vote & $t_G$ & $t_q$ & $p_H$ & refit & vote & rate & $t_F$ & $t_q$ & vote \\
+\midrule
+KEEL & wBCE$^{c}$ & 12.7 & 0.7 & 3.5 & 0.2 & $<$.001 & 0.5 & .633 & .696 & $<$.001 & .718 & .753 & .757 & .464 & .460 & .483 \\
+ & iw-loss($\dt$)$^{c}$ & 12.7 & 0.9 & 4.0 & 0.4 & .003 & 0.5 & .628 & .695 & $<$.001 & .717 & .751 & .753 & .444 & .447 & .476 \\
+ & iw-BCE(uniform)$^{c}$ & 5.0 & 0.7 & 2.4 & 0.4 & .020 & 0.4 & .652 & .709 & $<$.001 & .722 & .755 & .759 & .486 & .471 & .485 \\
+ & iw-BCE($\dt$)$^{c}$ & 3.9 & 0.5 & 1.9 & 0.3 & .056 & 0.5 & .662 & .713 & $<$.001 & .722 & .755 & .759 & .479 & .467 & .485 \\
+ & iw-BCE(shuffled $\dt$)$^{c}$ & 6.9 & 0.8 & 2.2 & 0.3 & .002 & 0.4 & .631 & .706 & $<$.001 & .721 & .754 & .758 & .477 & .473 & .487 \\
+ & iw-BCE(reversed $\dt$)$^{c}$ & 9.6 & 0.4 & 2.8 & 0.2 & .002 & 0.4 & .615 & .702 & $<$.001 & .721 & .755 & .757 & .485 & .482 & .490 \\
+ & iw-BCE(reversed $\dt$, gate)$^{c}$ & 10.3 & 0.5 & 2.5 & 0.2 & $<$.001 & 0.4 & .606 & .701 & $<$.001 & .720 & .754 & .757 & .482 & .475 & .487 \\
+ & LA & 8.7 & 1.1 & 5.6 & 0.5 & .147 & 0.2 & .645 & .668 & .273 & .715 & .751 & .753 & .456 & .463 & .483 \\
+ & Focal & 13.6 & 0.4 & 4.2 & 0.5 & .002 & 0.3 & .631 & .696 & .021 & .716 & .751 & .753 & .469 & .456 & .482 \\
+\addlinespace[2pt]
+Ind. & wBCE$^{c}$ & 4.9 & 0.1 & 1.7 & 0.0 & .164 & 0.0 & .809 & .823 & .965 & .846 & .863 & .860 & .702 & .696 & .716 \\
+ & iw-loss($\dt$)$^{c}$ & 5.2 & 0.1 & 1.2 & 0.0 & .337 & 0.0 & .807 & .837 & .965 & .845 & .863 & .860 & .689 & .693 & .713 \\
+ & iw-BCE(uniform)$^{c}$ & 2.3 & 0.0 & 0.7 & 0.0 & .375 & 0.0 & .831 & .843 & .964 & .847 & .865 & .864 & .719 & .713 & .725 \\
+ & iw-BCE($\dt$)$^{c}$ & 1.9 & 0.0 & 0.6 & 0.0 & .375 & 0.0 & .832 & .842 & .965 & .846 & .863 & .861 & .710 & .702 & .722 \\
+ & iw-BCE(shuffled $\dt$)$^{c}$ & 3.0 & 0.0 & 1.3 & 0.0 & .562 & 0.0 & .823 & .835 & .641 & .846 & .865 & .859 & .711 & .709 & .727 \\
+ & iw-BCE(reversed $\dt$)$^{c}$ & 3.6 & 0.0 & 0.9 & 0.0 & .562 & 0.0 & .815 & .836 & .641 & .845 & .864 & .860 & .720 & .712 & .724 \\
+ & iw-BCE(reversed $\dt$, gate)$^{c}$ & 4.2 & 0.0 & 1.2 & 0.0 & .562 & 0.0 & .808 & .835 & .641 & .844 & .864 & .861 & .718 & .709 & .724 \\
+ & LA & 2.9 & 0.4 & 1.4 & 0.0 & .107 & 0.0 & .820 & .823 & .645 & .845 & .862 & .860 & .702 & .708 & .724 \\
+\bottomrule
+\end{tabular}
+\end{table}

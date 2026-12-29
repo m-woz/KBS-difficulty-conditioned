@@ -1,0 +1,42 @@
+\begin{table}[H]
+\centering
+\caption{Threshold rules on KEEL, all pipelines, usual reduction of the loss. G-mean and F1 with thresholds chosen for the same measure. 0.5: default threshold. Refitted: common threshold $t$ from the pooled held-out scores, applied to the refitted model ($t$, rule A of the article) or used by three refitted models (seeds) that vote, each with its own $t$ ($\times3$, rule R). Vote: majority of the inner models, which all use the common threshold ($t$, rule B) or each its own ($t_k$, rule C). Rate: the score exceeded by the same share of test objects as of training objects at $t$ (uses the unlabelled test scores). Oracle: best threshold on the test labels, an optimistic bound. One class: share of the fold--seed runs in which all objects get the same label; min., maj.: all minority, all majority; thresholds chosen for G-mean.}
+\label{tab:s-vote-kbs}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{7}{c}{G-mean} & \multicolumn{5}{c}{one class (\%)} & \multicolumn{4}{c}{F1} \\ \cmidrule(r){2-8}\cmidrule(lr){9-13}\cmidrule(l){14-17}
+ & & \multicolumn{2}{c}{refitted} & \multicolumn{2}{c}{vote} & & & \multicolumn{3}{c}{refitted} & \multicolumn{2}{c}{vote} & \multicolumn{2}{c}{refitted} & \multicolumn{2}{c}{vote} \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){9-11}\cmidrule(lr){12-13}\cmidrule(lr){14-15}\cmidrule(l){16-17}
+Pipeline & 0.5 & $t$ & $\times3$ & $t$ & $t_k$ & rate & oracle & min. & maj. & $\times3$ & $t$ & $t_k$ & $t$ & $\times3$ & $t$ & $t_k$ \\
+\midrule
+plain & .490 & .457 & .473 & .701 & .735 & .729 & .804 & 17.7 & 18.9 & 35.2 & 2.3 & 0.3 & .404 & .429 & .435 & .457 \\
+wBCE & .688 & .648 & .675 & .739 & .751 & .756 & .823 & 9.7 & 0.8 & 7.7 & 0.6 & 0.5 & .465 & .492 & .488 & .482 \\
+iw-loss($\dt$) & .687 & .643 & .675 & .737 & .752 & .753 & .822 & 10.4 & 0.9 & 8.6 & 0.9 & 0.5 & .446 & .476 & .483 & .479 \\
+iw-BCE(uniform) & .661 & .649 & .673 & .744 & .757 & .760 & .826 & 5.7 & 0.6 & 3.6 & 0.7 & 0.4 & .490 & .505 & .492 & .485 \\
+iw-BCE($\dt$) & .659 & .662 & .676 & .739 & .755 & .760 & .826 & 3.8 & 1.0 & 3.0 & 0.7 & 0.5 & .481 & .500 & .492 & .485 \\
+iw-BCE(shuffled $\dt$) & .659 & .635 & .656 & .737 & .758 & .759 & .825 & 6.5 & 1.1 & 5.0 & 0.7 & 0.4 & .480 & .501 & .491 & .487 \\
+iw-BCE(reversed $\dt$) & .658 & .623 & .647 & .736 & .755 & .760 & .826 & 8.6 & 0.5 & 7.1 & 0.7 & 0.4 & .490 & .511 & .497 & .490 \\
+iw-BCE(kNN) & .661 & .665 & .683 & .741 & .757 & .761 & .826 & 3.5 & 0.7 & 2.3 & 0.7 & 0.4 & .486 & .500 & .490 & .486 \\
+Gauss($\dt$) & .658 & .660 & .674 & .737 & .754 & .757 & .827 & 3.8 & 0.7 & 3.0 & 0.7 & 0.5 & .482 & .501 & .488 & .482 \\
+MVGen-adv & .661 & .661 & .680 & .740 & .754 & .760 & .825 & 3.8 & 0.6 & 2.1 & 0.5 & 0.5 & .484 & .502 & .490 & .485 \\
+SMOTE$\to$net & .648 & .635 & .661 & .737 & .752 & .756 & .821 & 5.2 & 0.4 & 2.7 & 0.8 & 0.4 & .480 & .493 & .484 & .480 \\
+RB-CCR$\to$net & .739 & .702 & .718 & .749 & .748 & .757 & .817 & 2.7 & 2.6 & 3.4 & 0.4 & 0.3 & .383 & .398 & .430 & .455 \\
+Focal & .670 & .631 & .655 & .741 & .751 & .753 & .822 & 13.6 & 0.4 & 12.1 & 0.6 & 0.3 & .469 & .495 & .487 & .482 \\
+LA & .675 & .645 & .677 & .736 & .751 & .753 & .820 & 8.7 & 1.1 & 6.8 & 0.9 & 0.2 & .456 & .481 & .488 & .483 \\
+LDAM-DRW & .696 & .645 & .696 & .732 & .734 & .742 & .805 & 8.6 & 0.9 & 5.0 & 0.5 & 0.3 & .434 & .476 & .473 & .472 \\
+CB & .667 & .614 & .649 & .731 & .749 & .755 & .824 & 11.7 & 2.3 & 10.0 & 1.0 & 0.6 & .461 & .494 & .489 & .484 \\
+\addlinespace[2pt]
+RF & .430 & .775 & .779 & .766 & .753 & .775 & .831 & 0.0 & 0.1 & 0.2 & 0.2 & 0.5 & .481 & .484 & .465 & .472 \\
+RF (cw) & .413 & .785 & .788 & .778 & .764 & .775 & .838 & 0.0 & 0.0 & 0.0 & 0.1 & 0.5 & .488 & .494 & .475 & .476 \\
+iw-RF($\dt$) & .397 & .784 & .788 & .779 & .765 & .775 & .837 & 0.0 & 0.1 & 0.2 & 0.1 & 0.5 & .487 & .492 & .478 & .477 \\
+SMOTE$\to$RF & .615 & .782 & .788 & .775 & .765 & .782 & .837 & 0.0 & 0.2 & 0.2 & 0.2 & 0.4 & .469 & .475 & .461 & .466 \\
+RB-CCR$\to$RF & .700 & .740 & .741 & .762 & .760 & .772 & .830 & 0.4 & 1.4 & 1.6 & 0.5 & 0.4 & .439 & .442 & .449 & .465 \\
+SVM & .331 & .757 & .757 & .753 & .749 & .766 & .819 & 0.0 & 0.0 & 0.0 & 0.2 & 0.5 & .490 & .490 & .482 & .483 \\
+SMOTE$\to$SVM & .704 & .764 & .765 & .756 & .749 & .767 & .826 & 0.0 & 0.2 & 0.2 & 0.2 & 0.5 & .472 & .476 & .457 & .457 \\
+RB-CCR$\to$SVM & .744 & .720 & .720 & .737 & .739 & .746 & .816 & 0.4 & 0.5 & 0.9 & 0.4 & 0.4 & .423 & .423 & .423 & .438 \\
+LightGBM & .481 & .757 & .761 & .750 & .740 & .760 & .823 & 0.0 & 0.4 & 0.4 & 0.3 & 0.2 & .459 & .463 & .439 & .446 \\
+LightGBM (cw) & .519 & .754 & .755 & .747 & .739 & .760 & .822 & 0.0 & 0.3 & 0.2 & 0.4 & 0.4 & .456 & .461 & .436 & .439 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: If you use this package, please cite the article.
+title: "Threshold transfer and the evaluation of minority resampling in imbalanced classification: code and results"
+type: software
+authors:
+  - family-names: Woźniak
+    given-names: Michał
+    affiliation: Department of Systems and Computer Networks, Wrocław University of Science and Technology
+version: 1.0.0
+license: Apache-2.0
+repository-code: https://github.com/m-woz/KBS-difficulty-conditioned
+date-released: 2026-12-28
+preferred-citation:
+  type: article
+  title: Threshold transfer and the evaluation of minority resampling in imbalanced classification
+  journal: Knowledge-Based Systems
+  status: submitted
+  year: 2026
+  authors:
+    - family-names: Woźniak
+      given-names: Michał

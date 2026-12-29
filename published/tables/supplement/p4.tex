@@ -1,0 +1,23 @@
+\begin{table}[H]
+\centering
+\caption{Prediction P4: one-sided Spearman correlation over datasets between the ratio of the minority terms of the two variances and the advantage of copies, constant divisor; with all datasets and without those whose training part fits into one batch ($\varphi=0$, ratio zero).}
+\label{tab:s-p4}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllrrrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{all datasets} & \multicolumn{3}{c}{$\varphi>0$} \\ \cmidrule(lr){4-6}\cmidrule(l){7-9}
+Data & Weights & Measure & $n$ & $\varrho$ & $p$ & $n$ & $\varrho$ & $p$ \\
+\midrule
+KEEL & class & F1($t_F$) & 56 & $+.23$ & .043 & 41 & $+.07$ & .326 \\
+ &  & AP & 56 & $+.56$ & $<$.001 & 41 & $+.51$ & $<$.001 \\
+ & object & F1($t_F$) & 56 & $+.24$ & .040 & 41 & $+.24$ & .069 \\
+ &  & AP & 56 & $+.28$ & .019 & 41 & $+.30$ & .030 \\
+\addlinespace[2pt]
+Ind. & class & F1($t_F$) & 23 & $+.14$ & .257 & 20 & $+.24$ & .157 \\
+ &  & AP & 23 & $+.25$ & .126 & 20 & $+.29$ & .110 \\
+ & object & F1($t_F$) & 23 & $+.30$ & .082 & 20 & $+.55$ & .006 \\
+ &  & AP & 23 & $+.48$ & .010 & 20 & $+.52$ & .009 \\
+\bottomrule
+\end{tabular}
+\end{table}

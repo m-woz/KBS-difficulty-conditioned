@@ -1,0 +1,90 @@
+{\scriptsize\setlength{\tabcolsep}{5pt}
+\begin{longtable}{@{}lllrrrr@{}}
+\caption{The 83 new tasks: source, minority class, and $N$, $N_1$, imbalance ratio and number of features after the subsample of at most 3000 objects. PMLB: name in the collection; otherwise R package::dataset from the Rdatasets collection, or the public copy of the mammography and oil-spill data. $^{*}$: corrected after the audit (Section~S4), with the number of units (molecules, persons, advertisements, accidents) that are kept on one side of every split.}\label{tab:s-datanew}\\
+\toprule Task & Source & Minority class & $N$ & $N_1$ & IR & $d$ \\ \midrule\endfirsthead
+\toprule Task & Source & Minority class & $N$ & $N_1$ & IR & $d$ \\ \midrule\endhead
+\bottomrule\endfoot
+ad\_data & modeldata::ad\_data & Impaired & 333 & 91 & 2.66 & 135 \\
+affairs & AER::Affairs & yes & 601 & 150 & 3.01 & 8 \\
+analcatdata\_authorship & PMLB & 2 & 841 & 55 & 14.29 & 70 \\
+analcatdata\_boxing1 & PMLB & 0 & 120 & 42 & 1.86 & 3 \\
+analcatdata\_dmft & PMLB & 5 & 797 & 123 & 5.48 & 4 \\
+appendicitis & PMLB & 1 & 106 & 21 & 4.05 & 7 \\
+auto\_insurance\_symboling & PMLB & 1 & 205 & 22 & 8.32 & 24 \\
+backache$^{*}$ & PMLB & 1 & 180 & 25 & 6.20 & 31 \\
+bacteria$^{*}$ (50 units) & MASS::bacteria & n & 220 & 43 & 4.12 & 6 \\
+balance\_scale & PMLB & 0 & 625 & 49 & 11.76 & 4 \\
+biomed$^{*}$ (191 units) & PMLB & 0 & 209 & 75 & 1.79 & 5 \\
+births14 & openintro::births14 & low & 1000 & 81 & 11.35 & 13 \\
+birthwt & MASS::birthwt & 1 & 189 & 59 & 2.20 & 8 \\
+breast\_cancer & PMLB & 1 & 286 & 85 & 2.36 & 9 \\
+calendarDOW & PMLB & 1 & 399 & 44 & 8.07 & 32 \\
+cars & PMLB & 0 & 392 & 68 & 4.76 & 8 \\
+cells & modeldata::cells & WS & 2019 & 719 & 1.81 & 56 \\
+clean2$^{*}$ (99 units) & PMLB & 1 & 3000 & 462 & 5.49 & 166 \\
+cloud & PMLB & 0 & 108 & 24 & 3.50 & 7 \\
+coil2000 & PMLB & 1 & 3000 & 179 & 15.76 & 85 \\
+collins$^{*}$ & PMLB & 10 & 485 & 24 & 19.21 & 19 \\
+congressional\_voting\_records & PMLB & 1 & 435 & 168 & 1.59 & 16 \\
+connect\_4 & PMLB & 0 & 3000 & 286 & 9.49 & 42 \\
+contraceptive\_method & PMLB & 1 & 1473 & 333 & 3.42 & 9 \\
+covid\_testing$^{*}$ (2802 units) & medicaldata::covid\_testing & yes & 3000 & 167 & 16.96 & 28 \\
+credit\_data & modeldata::credit\_data & bad & 3000 & 845 & 2.55 & 27 \\
+credit\_risk & Stat2Data::CreditRisk & 1.0 & 447 & 60 & 6.45 & 3 \\
+creditcard & AER::CreditCard & no & 1319 & 296 & 3.46 & 9 \\
+email & openintro::email & 1 & 3000 & 281 & 9.68 & 21 \\
+flags & PMLB & 5 & 178 & 27 & 5.59 & 43 \\
+foodstamp & robustbase::foodstamp & 1 & 150 & 24 & 5.25 & 3 \\
+frogs & DAAG::frogs & 1 & 212 & 79 & 1.68 & 9 \\
+hawks & Stat2Data::Hawks & CH & 908 & 70 & 11.97 & 17 \\
+hayes\_roth & PMLB & 3 & 160 & 31 & 4.16 & 4 \\
+head\_injury & DAAG::headInjury & 1 & 3000 & 240 & 11.50 & 10 \\
+health\_insurance & AER::HealthInsurance & no & 3000 & 596 & 4.03 & 21 \\
+hepatic\_injury & modeldata::hepatic\_injury\_qsar & severe & 281 & 30 & 8.37 & 370 \\
+hmda & AER::HMDA & yes & 2380 & 285 & 7.35 & 13 \\
+horse\_colic\_outcome & PMLB & 2 & 366 & 52 & 6.04 & 20 \\
+hpc\_data & modeldata::hpc\_data & L & 3000 & 179 & 15.76 & 26 \\
+icu & Stat2Data::ICU & 0 & 200 & 40 & 4.00 & 7 \\
+indomethacin & medicaldata::indo\_rct & 1\_yes & 602 & 79 & 6.62 & 42 \\
+ionosphere & PMLB & 0 & 351 & 126 & 1.79 & 33 \\
+iris & PMLB & 0 & 150 & 50 & 2.00 & 4 \\
+kershaw & Stat2Data::Kershaw & CH & 3000 & 73 & 40.10 & 66 \\
+leaf\_flavia & modeldata::leaf\_id\_flavia & big\_fruited\_holly & 1907 & 50 & 37.14 & 74 \\
+leafshape & DAAG::leafshape & 1 & 286 & 94 & 2.04 & 13 \\
+lending\_club & modeldata::lending\_club & bad & 3000 & 157 & 18.11 & 33 \\
+letter & PMLB & 26 & 3000 & 110 & 26.27 & 16 \\
+magic & PMLB & 1 & 3000 & 1055 & 1.84 & 10 \\
+mammography & public copy & 1 & 3000 & 70 & 41.86 & 6 \\
+mfeat\_factors & PMLB & 0 & 2000 & 200 & 9.00 & 216 \\
+movement\_libras & PMLB & 1 & 360 & 24 & 14.00 & 90 \\
+nass\_cds$^{*}$ (2603 units) & DAAG::nassCDS & dead & 3000 & 135 & 21.22 & 16 \\
+nhefs & causaldata::nhefs\_complete & 1 & 1566 & 291 & 4.38 & 53 \\
+nursery & PMLB & 4 & 3000 & 76 & 38.47 & 8 \\
+oil\_spill & public copy & 1 & 937 & 41 & 21.85 & 47 \\
+oj & ISLR::OJ & MM & 1070 & 417 & 1.57 & 17 \\
+olive & dslabs::olive & Sardinia & 572 & 98 & 4.84 & 8 \\
+optdigits & PMLB & 0 & 3000 & 296 & 9.14 & 62 \\
+pendigits & PMLB & 3 & 3000 & 288 & 9.42 & 16 \\
+penguins & PMLB & 1 & 344 & 68 & 4.06 & 7 \\
+phoneme & PMLB & 1 & 3000 & 880 & 2.41 & 5 \\
+pines & Stat2Data::Pines & 1.0 & 865 & 92 & 8.40 & 9 \\
+profb & PMLB & 1 & 672 & 224 & 2.00 & 9 \\
+recid & wooldridge::recid & 0 & 1445 & 552 & 1.62 & 15 \\
+resume\_names$^{*}$ (1278 units) & AER::ResumeNames & yes & 3000 & 241 & 11.45 & 48 \\
+saheart & PMLB & 1 & 462 & 160 & 1.89 & 9 \\
+scat & modeldata::scat & gray\_fox & 110 & 25 & 3.40 & 28 \\
+sleep & PMLB & 1 & 3000 & 256 & 10.72 & 13 \\
+smokeban & AER::SmokeBan & yes & 3000 & 727 & 3.13 & 10 \\
+soybean & PMLB & 10 & 675 & 20 & 32.75 & 35 \\
+spambase & PMLB & 1 & 3000 & 1182 & 1.54 & 57 \\
+splice & PMLB & 0 & 3000 & 719 & 3.17 & 60 \\
+stackoverflow & modeldata::stackoverflow & Remote & 3000 & 308 & 8.74 & 24 \\
+tae & PMLB & 1 & 151 & 49 & 2.08 & 5 \\
+taxi & modeldata::taxi & no & 3000 & 237 & 11.66 & 21 \\
+texture & PMLB & 10 & 3000 & 273 & 9.99 & 40 \\
+tic\_tac\_toe & PMLB & 0 & 958 & 332 & 1.89 & 9 \\
+titanic & PMLB & 1 & 2207 & 711 & 2.10 & 8 \\
+tokyo1 & PMLB & 0 & 959 & 346 & 1.77 & 42 \\
+whickham & mosaicData::Whickham & Dead & 1314 & 369 & 2.56 & 2 \\
+wine\_recognition & PMLB & 3 & 178 & 48 & 2.71 & 13 \\
+\end{longtable}}

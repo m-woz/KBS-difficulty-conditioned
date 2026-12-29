@@ -1,0 +1,26 @@
+\begin{table}[H]
+\centering
+\caption{Gain of the vote over the refitted model, split into the runs in which the refitted model labels all objects as one class (fail) and the other runs (rest); number of failing runs at the threshold for G-mean.}
+\label{tab:s-votefail}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llrrrrrrrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{6}{c}{G-mean} & \multicolumn{6}{c}{F1} \\ \cmidrule(lr){4-9}\cmidrule(l){10-15}
+ & & failing & \multicolumn{3}{c}{common threshold} & \multicolumn{3}{c}{own thresholds} & \multicolumn{3}{c}{common threshold} & \multicolumn{3}{c}{own thresholds} \\ \cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}\cmidrule(l){13-15}
+Data & Pipeline & runs & total & fail & rest & total & fail & rest & total & fail & rest & total & fail & rest \\
+\midrule
+KEEL & wBCE & 176 & $+.091$ & $+.072$ & $+.019$ & $+.103$ & $+.073$ & $+.030$ & $+.023$ & $+.025$ & $-.002$ & $+.017$ & $+.026$ & $-.009$ \\
+ & iw-loss($\dt$) & 190 & $+.094$ & $+.077$ & $+.017$ & $+.109$ & $+.080$ & $+.029$ & $+.037$ & $+.035$ & $+.002$ & $+.033$ & $+.035$ & $-.003$ \\
+ & iw-BCE(uniform) & 105 & $+.094$ & $+.044$ & $+.050$ & $+.108$ & $+.044$ & $+.064$ & $+.002$ & $+.010$ & $-.008$ & $-.005$ & $+.011$ & $-.015$ \\
+ & iw-BCE($\dt$) & 80 & $+.078$ & $+.032$ & $+.046$ & $+.093$ & $+.033$ & $+.060$ & $+.011$ & $+.015$ & $-.004$ & $+.004$ & $+.015$ & $-.011$ \\
+ & RF (cw) & 0 & $-.006$ & $.000$ & $-.006$ & $-.021$ & $.000$ & $-.021$ & $-.013$ & $.000$ & $-.013$ & $-.011$ & $+.003$ & $-.015$ \\
+\addlinespace[2pt]
+Ind. & wBCE & 33 & $+.046$ & $+.038$ & $+.008$ & $+.048$ & $+.038$ & $+.011$ & $+.014$ & $+.011$ & $+.003$ & $+.017$ & $+.011$ & $+.006$ \\
+ & iw-loss($\dt$) & 27 & $+.037$ & $+.030$ & $+.006$ & $+.041$ & $+.030$ & $+.011$ & $+.020$ & $+.020$ & $-.001$ & $+.025$ & $+.022$ & $+.002$ \\
+ & iw-BCE(uniform) & 15 & $+.029$ & $+.015$ & $+.013$ & $+.033$ & $+.015$ & $+.018$ & $-.001$ & $+.002$ & $-.003$ & $+.004$ & $+.002$ & $+.002$ \\
+ & iw-BCE($\dt$) & 13 & $+.027$ & $+.012$ & $+.015$ & $+.032$ & $+.013$ & $+.018$ & $+.001$ & $+.006$ & $-.005$ & $+.007$ & $+.007$ & $.000$ \\
+ & RF (cw) & 0 & $+.001$ & $.000$ & $+.001$ & $.000$ & $.000$ & $.000$ & $-.001$ & $.000$ & $-.001$ & $+.001$ & $.000$ & $+.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}

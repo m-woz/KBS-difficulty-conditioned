@@ -1,0 +1,23 @@
+\begin{table}[H]
+\centering
+\caption{Variance of the stochastic gradient of benchmark networks after 100 and 1000 steps (dropout off): median and quartiles over datasets of the ratio $V_{m=8}/V_{m=1}$ and of the ratio of loss weights to copies with $m=4$; share of datasets on which copies are less noisy; one-sided Spearman correlation over datasets of the first ratio with the loss of F1($t_F$) from $m=1$ to $m=8$ (P13b; Holm at 1000 steps) and of the second with the advantage of copies.}
+\label{tab:s-varbench}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lllccrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{ratio of variances} & less & \multicolumn{2}{c}{loss of F1} & \multicolumn{2}{c}{advantage} \\ \cmidrule(lr){4-5}\cmidrule(lr){7-8}\cmidrule(l){9-10}
+Data & Allocation & Steps & $m=8$ / $m=1$ & loss / $m=4$ & noisy (\%) & $\varrho$ & $p$ & $\varrho$ & $p$ \\
+\midrule
+KEEL & equal & 100 & 2.07 [1.39, 9.62] & 1.36 [.00, 2.16] & 64.3 & $+.09$ & .253 & $+.48$ & $<$.001 \\
+ &  & 1000 & 1.91 [1.28, 11.24] & 1.14 [.00, 4.74] & 62.5 & $+.24$ & .075 & $+.51$ & $<$.001 \\
+ & difficulty & 100 & 1.78 [1.26, 9.01] & 1.36 [.00, 2.71] & 64.3 & $+.27$ & .021 & $+.44$ & $<$.001 \\
+ &  & 1000 & 1.91 [1.29, 9.68] & 1.27 [.00, 6.94] & 62.5 & $+.24$ & .075 & $+.38$ & .002 \\
+\addlinespace[2pt]
+Ind. & equal & 100 & 2.09 [1.39, 3.70] & 1.56 [1.11, 1.97] & 78.3 & $+.01$ & .486 & $-.14$ & .734 \\
+ &  & 1000 & 1.91 [1.52, 3.53] & 1.32 [1.10, 24.87] & 78.3 & $+.29$ & .177 & $+.09$ & .337 \\
+ & difficulty & 100 & 1.83 [1.33, 3.58] & 1.67 [1.12, 3.15] & 82.6 & $-.14$ & .731 & $-.07$ & .630 \\
+ &  & 1000 & 1.76 [1.28, 3.32] & 1.51 [1.17, 13.54] & 82.6 & $-.01$ & .516 & $+.16$ & .237 \\
+\bottomrule
+\end{tabular}
+\end{table}

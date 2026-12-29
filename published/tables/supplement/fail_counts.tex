@@ -1,0 +1,59 @@
+\begin{table}[H]
+\centering
+\caption{Single-class predictions of the refitted model at $t_G$: runs (fold and seed), outer folds with at least one such run, and datasets. $^{c}$: constant divisor of the loss; $^{u}$: embedding without normalisation.}
+\label{tab:s-fail}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{KEEL} & \multicolumn{3}{c}{Independent tasks} \\ \cmidrule(r){2-4}\cmidrule(l){5-7}
+Pipeline & runs & folds & datasets & runs & folds & datasets \\
+\midrule
+plain & 615/1680 & 291/560 & 47 & 40/690 & 29/230 & 8 \\
+wBCE & 176/1680 & 119/560 & 27 & 33/690 & 25/230 & 7 \\
+iw-loss($\dt$) & 190/1680 & 127/560 & 37 & 27/690 & 21/230 & 6 \\
+iw-BCE(uniform) & 105/1680 & 82/560 & 28 & 15/690 & 12/230 & 6 \\
+iw-BCE($\dt$) & 80/1680 & 59/560 & 23 & 13/690 & 10/230 & 4 \\
+iw-BCE(shuffled $\dt$) & 128/1680 & 97/560 & 29 & 29/690 & 19/230 & 6 \\
+iw-BCE(reversed $\dt$) & 154/1680 & 101/560 & 30 & 21/690 & 15/230 & 5 \\
+iw-BCE(kNN) & 70/1680 & 55/560 & 25 & 16/690 & 10/230 & 4 \\
+Gauss($\dt$) & 74/1680 & 55/560 & 23 &  &  &  \\
+MVGen-adv & 73/1680 & 58/560 & 27 &  &  &  \\
+SMOTE$\to$net & 93/1680 & 73/560 & 21 & 15/690 & 12/230 & 5 \\
+RB-CCR$\to$net & 89/1680 & 63/560 & 22 &  &  &  \\
+Focal & 236/1680 & 145/560 & 34 &  &  &  \\
+LA & 165/1680 & 117/560 & 31 & 23/690 & 18/230 & 6 \\
+LDAM-DRW & 160/1680 & 127/560 & 39 & 36/690 & 26/230 & 12 \\
+CB & 235/1680 & 163/560 & 40 &  &  &  \\
+RF & 2/1680 & 1/560 & 1 &  &  &  \\
+RF (cw) & 0/1680 & 0/560 & 0 & 0/690 & 0/230 & 0 \\
+iw-RF($\dt$) & 1/1680 & 1/560 & 1 &  &  &  \\
+SMOTE$\to$RF & 3/1680 & 1/560 & 1 & 0/690 & 0/230 & 0 \\
+RB-CCR$\to$RF & 30/1680 & 12/560 & 6 &  &  &  \\
+SVM & 0/1680 & 0/560 & 0 &  &  &  \\
+SMOTE$\to$SVM & 3/1680 & 1/560 & 1 &  &  &  \\
+RB-CCR$\to$SVM & 15/1680 & 5/560 & 3 &  &  &  \\
+LightGBM & 7/1680 & 3/560 & 3 &  &  &  \\
+LightGBM (cw) & 5/1680 & 3/560 & 3 & 0/690 & 0/230 & 0 \\
+\addlinespace[2pt]
+wBCE$^{c}$ & 225/1680 & 141/560 & 33 & 35/690 & 26/230 & 8 \\
+iw-loss($\dt$)$^{c}$ & 229/1680 & 134/560 & 31 & 37/690 & 27/230 & 7 \\
+iw-BCE(uniform)$^{c}$ & 96/1680 & 76/560 & 26 & 16/690 & 11/230 & 5 \\
+iw-BCE($\dt$)$^{c}$ & 73/1680 & 57/560 & 24 & 13/690 & 10/230 & 5 \\
+iw-BCE(shuffled $\dt$)$^{c}$ & 129/1680 & 97/560 & 28 & 21/690 & 15/230 & 4 \\
+iw-BCE(reversed $\dt$)$^{c}$ & 168/1680 & 105/560 & 28 & 25/690 & 15/230 & 4 \\
+iw-BCE(reversed $\dt$, gate)$^{c}$ & 181/1680 & 116/560 & 31 & 29/690 & 21/230 & 7 \\
+\addlinespace[2pt]
+wBCE$^{u}$ & 5/1680 & 3/560 & 2 & 0/690 & 0/230 & 0 \\
+iw-loss($\dt$)$^{u}$ & 5/1680 & 3/560 & 2 & 0/690 & 0/230 & 0 \\
+iw-BCE(uniform)$^{u}$ & 4/1680 & 2/560 & 2 & 0/690 & 0/230 & 0 \\
+iw-BCE($\dt$)$^{u}$ & 4/1680 & 2/560 & 2 & 0/690 & 0/230 & 0 \\
+iw-BCE(reversed $\dt$)$^{u}$ & 6/1680 & 4/560 & 4 & 0/690 & 0/230 & 0 \\
+\addlinespace[2pt]
+wBCE$^{c,u}$ & 5/1680 & 3/560 & 2 & 0/690 & 0/230 & 0 \\
+iw-loss($\dt$)$^{c,u}$ & 5/1680 & 3/560 & 2 & 0/690 & 0/230 & 0 \\
+iw-BCE(uniform)$^{c,u}$ & 4/1680 & 2/560 & 2 & 0/690 & 0/230 & 0 \\
+iw-BCE($\dt$)$^{c,u}$ & 4/1680 & 2/560 & 2 & 0/690 & 0/230 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

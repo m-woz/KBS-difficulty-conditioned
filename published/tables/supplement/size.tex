@@ -1,0 +1,31 @@
+\begin{table}[H]
+\centering
+\caption{Which change between the inner and the final model makes the transferred threshold fail? 56 KEEL datasets, 10 folds, one seed; $K$: number of inner folds, so that the inner models see 67, 80 or 90\% of the training objects. Share of runs with a single predicted class and G-mean at $t_G$. Right, for $K=3$: mean change of the bound $L$ and of $\lVert a\rVert$ against the inner models, and mean absolute change of $L$.}
+\label{tab:s-size}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{one class (\%)} & \multicolumn{3}{c}{G-mean} & \multicolumn{3}{c}{change of the head} \\ \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-11}
+Network & Model at which $t_G$ is applied & $K{=}3$ & 5 & 10 & $K{=}3$ & 5 & 10 & $L$ & $\lVert a\rVert$ & $|L|$ \\
+\midrule
+wBCE & all objects, same seed & 13.8 & 10.2 & 8.8 & .630 & .655 & .678 & $-.011$ & $+.15$ & .015 \\
+ & all objects, new seed & 20.2 & 18.9 & 19.8 & .571 & .579 & .581 & $-.011$ & $+.15$ & .018 \\
+ & 2/3 of the objects, same seed & 17.1 & 32.5 & 36.4 & .587 & .471 & .448 & $.000$ & $.00$ & .004 \\
+ & 2/3 of the objects, new seed & 29.3 & 36.4 & 40.2 & .480 & .429 & .404 & $.000$ & $.00$ & .008 \\
+ & all objects, same seed, steps of the inner models & 29.8 & 33.2 & 33.0 & .533 & .498 & .508 & $+.004$ & $-.04$ & .005 \\
+ & inner models, $t_G$ (mean) & 5.2 & 6.8 & 6.8 & .678 & .675 & .678 &  &  &  \\
+ & vote of the inner models, $t_G$ & 0.7 & 0.9 & 1.1 & .739 & .744 & .742 &  &  &  \\
+ & vote of the inner models, $t_k$ & 0.7 & 0.7 & 0.7 & .751 & .749 & .740 &  &  &  \\
+\addlinespace[2pt]
+iw-BCE($\dt$) & all objects, same seed & 5.4 & 3.8 & 4.5 & .654 & .672 & .681 & $-.013$ & $+.20$ & .015 \\
+ & all objects, new seed & 15.9 & 15.4 & 21.8 & .566 & .575 & .539 & $-.012$ & $+.20$ & .017 \\
+ & 2/3 of the objects, same seed & 21.1 & 44.5 & 52.5 & .550 & .394 & .345 & $.000$ & $.00$ & .003 \\
+ & 2/3 of the objects, new seed & 30.5 & 45.5 & 52.1 & .450 & .360 & .330 & $+.001$ & $.00$ & .007 \\
+ & all objects, same seed, steps of the inner models & 8.2 & 29.3 & 34.1 & .658 & .507 & .485 & $.000$ & $.00$ & .004 \\
+ & inner models, $t_G$ (mean) & 6.2 & 8.2 & 9.7 & .668 & .663 & .656 &  &  &  \\
+ & vote of the inner models, $t_G$ & 1.1 & 1.8 & 2.3 & .738 & .736 & .733 &  &  &  \\
+ & vote of the inner models, $t_k$ & 0.5 & 0.5 & 0.5 & .757 & .752 & .738 &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}

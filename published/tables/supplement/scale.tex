@@ -1,0 +1,23 @@
+\begin{table}[H]
+\centering
+\caption{Head with a fixed scale ($\lVert a\rVert=2$, $b=0$, hence $L=0.119$ and $U=0.881$ in every model) against the learned head: share of single-class runs at $t_G$ (also with $t_q$ for the learned head), G-mean of the refitted model and of the vote with the common threshold, change of the gain of the vote, change of AP with 90\% CI, and change of AUC. Exact two-sided $p$ with Holm correction over the four networks. Constant divisor, three seeds.}
+\label{tab:s-scale}
+\tiny
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llrrrrrrrrrrrrcr@{}}
+\toprule
+ & & \multicolumn{4}{c}{one class (\%)} & \multicolumn{3}{c}{G($t_G$), refitted} & \multicolumn{2}{c}{vote} & \multicolumn{2}{c}{gain of vote} & \multicolumn{2}{c}{AP} & AUC \\ \cmidrule(lr){3-6}\cmidrule(lr){7-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}\cmidrule(lr){14-15}\cmidrule(l){16-16}
+Data & Network & learned & $t_q$ & fixed & $p_H$ & learned & fixed & $p_H$ & learned & fixed & change & $p_H$ & change & 90\% CI & change \\
+\midrule
+KEEL & wBCE & 13.4 & 3.8 & 2.7 & $<$.001 & .633 & .715 & $<$.001 & .742 & .760 & $-.064$ & .003 & $+.005$ & [$+.001$, $+.009$] & $+.008$ \\
+ & iw-loss($\dt$) & 13.6 & 4.4 & 3.0 & .001 & .628 & .715 & $<$.001 & .739 & .759 & $-.066$ & .003 & $+.007$ & [$+.001$, $+.013$] & $+.009$ \\
+ & iw-BCE(uniform) & 5.7 & 2.7 & 1.1 & $<$.001 & .652 & .737 & $<$.001 & .740 & .762 & $-.064$ & $<$.001 & $+.009$ & [$+.005$, $+.013$] & $+.009$ \\
+ & iw-BCE($\dt$) & 4.3 & 2.2 & 1.1 & .001 & .662 & .736 & $<$.001 & .742 & .762 & $-.054$ & $<$.001 & $+.007$ & [$+.001$, $+.012$] & $+.007$ \\
+\addlinespace[2pt]
+Ind. & wBCE & 5.1 & 1.7 & 0.4 & .234 & .809 & .853 & .030 & .862 & .864 & $-.042$ & .010 & $.000$ & [$-.006$, $+.007$] & $+.006$ \\
+ & iw-loss($\dt$) & 5.4 & 1.2 & 0.7 & .316 & .807 & .844 & .223 & .859 & .864 & $-.031$ & .360 & $.000$ & [$-.009$, $+.010$] & $+.005$ \\
+ & iw-BCE(uniform) & 2.3 & 0.7 & 0.4 & .316 & .831 & .850 & .125 & .860 & .866 & $-.012$ & .130 & $+.002$ & [$-.004$, $+.008$] & $+.006$ \\
+ & iw-BCE($\dt$) & 1.9 & 0.6 & 0.1 & .316 & .832 & .854 & .150 & .858 & .865 & $-.016$ & .020 & $.000$ & [$-.008$, $+.008$] & $+.005$ \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,30 @@
+\begin{table}[H]
+\centering
+\caption{Threshold rules on the independent tasks. Columns as in Table~\ref{tab:s-vote-kbs}.}
+\label{tab:s-vote-ind}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{7}{c}{G-mean} & \multicolumn{5}{c}{one class (\%)} & \multicolumn{4}{c}{F1} \\ \cmidrule(r){2-8}\cmidrule(lr){9-13}\cmidrule(l){14-17}
+ & & \multicolumn{2}{c}{refitted} & \multicolumn{2}{c}{vote} & & & \multicolumn{3}{c}{refitted} & \multicolumn{2}{c}{vote} & \multicolumn{2}{c}{refitted} & \multicolumn{2}{c}{vote} \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){9-11}\cmidrule(lr){12-13}\cmidrule(lr){14-15}\cmidrule(l){16-17}
+Pipeline & 0.5 & $t$ & $\times3$ & $t$ & $t_k$ & rate & oracle & min. & maj. & $\times3$ & $t$ & $t_k$ & $t$ & $\times3$ & $t$ & $t_k$ \\
+\midrule
+plain & .777 & .771 & .789 & .836 & .850 & .844 & .871 & 5.7 & 0.1 & 3.9 & 0.0 & 0.0 & .695 & .710 & .690 & .701 \\
+wBCE & .835 & .815 & .837 & .861 & .864 & .862 & .884 & 4.8 & 0.0 & 3.0 & 0.0 & 0.0 & .701 & .727 & .715 & .718 \\
+iw-loss($\dt$) & .836 & .820 & .839 & .857 & .861 & .859 & .884 & 3.9 & 0.0 & 2.2 & 0.0 & 0.0 & .689 & .710 & .709 & .714 \\
+iw-BCE(uniform) & .829 & .831 & .842 & .859 & .864 & .861 & .885 & 2.0 & 0.1 & 1.3 & 0.0 & 0.0 & .720 & .733 & .719 & .725 \\
+iw-BCE($\dt$) & .827 & .832 & .842 & .859 & .863 & .862 & .885 & 1.7 & 0.1 & 0.9 & 0.1 & 0.0 & .714 & .728 & .715 & .721 \\
+iw-BCE(shuffled $\dt$) & .826 & .814 & .832 & .858 & .864 & .860 & .884 & 4.1 & 0.1 & 2.6 & 0.0 & 0.0 & .708 & .726 & .722 & .725 \\
+iw-BCE(reversed $\dt$) & .824 & .817 & .830 & .857 & .864 & .859 & .883 & 3.0 & 0.0 & 2.2 & 0.0 & 0.0 & .719 & .733 & .718 & .725 \\
+iw-BCE(kNN) & .827 & .829 & .836 & .859 & .864 & .860 & .884 & 2.3 & 0.0 & 2.2 & 0.1 & 0.0 & .713 & .727 & .718 & .725 \\
+SMOTE$\to$net & .819 & .816 & .822 & .858 & .864 & .862 & .883 & 2.2 & 0.0 & 1.3 & 0.0 & 0.0 & .717 & .725 & .724 & .730 \\
+LA & .829 & .820 & .839 & .860 & .862 & .860 & .884 & 2.9 & 0.4 & 1.7 & 0.0 & 0.0 & .702 & .722 & .718 & .724 \\
+LDAM-DRW & .835 & .791 & .824 & .854 & .857 & .857 & .876 & 4.9 & 0.3 & 3.9 & 0.0 & 0.0 & .684 & .715 & .715 & .719 \\
+\addlinespace[2pt]
+RF (cw) & .744 & .879 & .881 & .880 & .879 & .879 & .898 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & .745 & .749 & .744 & .746 \\
+SMOTE$\to$RF & .815 & .881 & .883 & .882 & .880 & .882 & .900 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & .744 & .748 & .744 & .746 \\
+LightGBM (cw) & .809 & .868 & .869 & .874 & .876 & .874 & .893 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & .740 & .742 & .743 & .746 \\
+\bottomrule
+\end{tabular}
+\end{table}

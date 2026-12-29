@@ -1,0 +1,20 @@
+\begin{table}[!tbp]
+\centering
+\caption{From the analysis to the experiments: the question each statement answers, what it predicts, where the prediction is tested, and the outcome.}
+\label{tab:map}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.45cm}>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+Statement & Question & Prediction & Test & Outcome \\
+\midrule
+Lemma~\ref{lem:expectation} & Do allocations differ only in who receives the copies? & same budget and class balance for all & by design & -- \\\addlinespace[3pt]
+Proposition~\ref{prop:limit} & Do copies and loss weights minimise the same function? & only with a constant divisor; a true effect of the mechanism survives it & $2\times2$ design, Section~\ref{sec:rq2} & advantage of copies survives \\\addlinespace[3pt]
+Proposition~\ref{prop:noise} & What differs when the target is the same? & copies less noisy if $\varphi N/N_1>m$; their advantage grows with the noise ratio & simulation, Section~\ref{sec:rq2} & formula holds; weak relation to the advantage on KEEL, none confirmed on independent tasks \\\addlinespace[3pt]
+Theorem~\ref{thm:exchange}, Corollary~\ref{cor:controls} & Can an allocation change the ranking or the operating point? & equal AUC; TPR and FPR higher for difficulty, lower for reversed weights & Sections~\ref{sec:k7}, \ref{sec:rq1}, \ref{sec:k3} & AUC equivalent; shift confirmed for large samples and early training, almost absent in trained benchmark networks \\\addlinespace[3pt]
+Corollary~\ref{cor:resolution} & Does equal order imply equal ranking quality? & AP: difficulty $<$ equal $\approx$ shuffled $<$ reversed, lost among easy minority objects & Sections~\ref{sec:k7}, \ref{sec:rq1} & confirmed on mixtures and KEEL; same sign, not significant, on independent tasks \\\addlinespace[3pt]
+Proposition~\ref{prop:range} & Why does a tuned threshold fail after refitting? & failures disappear without normalisation and without refitting & Section~\ref{sec:rq3} & confirmed \\
+\bottomrule
+\end{tabular}
+\end{table}

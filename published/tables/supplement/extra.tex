@@ -1,0 +1,221 @@
+\section{Mixtures, pair inversions and training trajectories}
+\label{s:mix}
+This section contains the complete results of the experiments on mixtures with known densities (Section~5.2 of the article) and the analyses behind it.
+
+\paragraph{Estimated posterior, rounding and density gate} The first experiment uses $N=2000$ training and 20\,000 test objects, eight mixtures (Section~S12 of the supplement) and five repetitions. The population minimiser of Eq.~(3) of the article is evaluated on the test objects with weights computed from the true posterior $u$ or from its estimate $\hat p$ at the same objects. An inversion is a pair of test objects whose scores are not ordered as $u$; it is counted among 200\,000 random pairs with different $u$, and a tie of the scores counts as an inversion. The share is 0.0\% with the true posterior, 1.3\% with the estimate and 1.5\% with the estimate and the density gate. Integer multiplicities are defined only for training objects and have no counterpart in the population. Table~\ref{tab:s-k7} gives the networks.
+\begin{table}[H]
+\centering
+\caption{Networks on mixtures, $N=2000$: change against equal multiplicities, mean (standard error) over 40 runs. $\mathcal B$: rates among test objects with $t^\ast\le u<\frac12$, which contain 5.8\% of the minority and 9.5\% of the majority objects on average; last column: training minority objects without any added copy.}
+\label{tab:s-k7}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Weights from & $\Delta$AUC & $\Delta$TPR & $\Delta$FPR & $\Delta$TPR in $\mathcal B$ & $\Delta$FPR in $\mathcal B$ & $k_i=0$ (\%) \\
+\midrule
+true $u$ & $-0.012$ (0.003) & $+0.025$ (0.005) & $+0.032$ (0.006) & $+0.143$ (0.029) & $+0.141$ (0.030) & 0.0 \\
+true $u$, shuffled & $-0.006$ (0.002) & $-0.016$ (0.005) & $-0.006$ (0.003) & $-0.009$ (0.011) & $-0.007$ (0.010) & 0.0 \\
+estimate $\hat p$ & $-0.005$ (0.001) & $+0.032$ (0.005) & $+0.030$ (0.006) & $+0.134$ (0.028) & $+0.124$ (0.028) & 0.0 \\
+estimate $\hat p$, integer $k_i$ & $-0.006$ (0.002) & $+0.026$ (0.006) & $+0.030$ (0.006) & $+0.126$ (0.031) & $+0.123$ (0.030) & 0.5 \\
+estimate $\hat p$, integer $k_i$, density gate & $-0.007$ (0.002) & $+0.026$ (0.005) & $+0.030$ (0.006) & $+0.139$ (0.031) & $+0.134$ (0.031) & 0.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Growing samples} The second experiment uses the true posterior, $N$ from 500 to 32\,000, 100 epochs clipped to $[300,10\,000]$ steps, and five repetitions of each mixture. The last column of Table~\ref{tab:s-k7b} predicts the change of AP from theory: the scores of the network with equal multiplicities are split into a monotone function of $\operatorname{logit}u$ (isotonic regression) and a residual, the function is applied to $\log\psi(u)$ of the other allocation, and the residual is added back.
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}lllrrrrrrrr@{}}
+\caption{Networks on mixtures with growing training size: change against equal multiplicities, means over 20 runs (four mixtures, five repetitions), population values of the shift, and change of AP predicted from the theoretical log-odds.}\label{tab:s-k7b}\\
+\toprule Embedding & Allocation & $N_0/N_1$ & $N$ & $\Delta$AUC & $\Delta$AP & $\Delta$TPR & $\Delta$FPR & limit TPR & limit FPR & predicted $\Delta$AP \\ \midrule\endfirsthead
+\toprule Embedding & Allocation & $N_0/N_1$ & $N$ & $\Delta$AUC & $\Delta$AP & $\Delta$TPR & $\Delta$FPR & limit TPR & limit FPR & predicted $\Delta$AP \\ \midrule\endhead
+\bottomrule\endfoot
+unit length & difficulty & 5 & 500 & $-0.013$ & $-0.064$ & $+0.028$ & $+0.036$ & $+0.055$ & $+0.087$ & $-0.176$ \\
+ &  &  & 2\,000 & $-0.010$ & $-0.079$ & $+0.040$ & $+0.051$ &  &  & $-0.116$ \\
+ &  &  & 8\,000 & $-0.007$ & $-0.063$ & $+0.035$ & $+0.050$ &  &  & $-0.102$ \\
+ &  &  & 32\,000 & $-0.002$ & $-0.009$ & $+0.057$ & $+0.089$ &  &  & $-0.022$ \\
+ &  & 20 & 500 & $-0.019$ & $-0.078$ & $-0.016$ & $+0.010$ & $+0.060$ & $+0.098$ & $-0.139$ \\
+ &  &  & 2\,000 & $-0.014$ & $-0.144$ & $+0.009$ & $+0.013$ &  &  & $-0.190$ \\
+ &  &  & 8\,000 & $-0.013$ & $-0.126$ & $+0.026$ & $+0.039$ &  &  & $-0.178$ \\
+ &  &  & 32\,000 & $-0.010$ & $-0.127$ & $+0.037$ & $+0.057$ &  &  & $-0.180$ \\
+\addlinespace[2pt]
+ & shuffled & 5 & 500 & $+0.004$ & $-0.003$ & $-0.008$ & $-0.006$ & $0.000$ & $0.000$ & $0.000$ \\
+ &  &  & 2\,000 & $0.000$ & $-0.004$ & $-0.012$ & $-0.005$ &  &  & $0.000$ \\
+ &  &  & 8\,000 & $0.000$ & $-0.008$ & $-0.017$ & $-0.012$ &  &  & $0.000$ \\
+ &  &  & 32\,000 & $-0.001$ & $-0.001$ & $+0.001$ & $+0.004$ &  &  & $0.000$ \\
+ &  & 20 & 500 & $+0.002$ & $+0.012$ & $-0.042$ & $-0.012$ & $0.000$ & $0.000$ & $0.000$ \\
+ &  &  & 2\,000 & $-0.004$ & $-0.013$ & $-0.043$ & $-0.021$ &  &  & $0.000$ \\
+ &  &  & 8\,000 & $-0.003$ & $-0.015$ & $-0.030$ & $-0.007$ &  &  & $0.000$ \\
+ &  &  & 32\,000 & $-0.001$ & $-0.011$ & $-0.017$ & $-0.005$ &  &  & $0.000$ \\
+\addlinespace[2pt]
+ & reversed & 5 & 500 & $+0.002$ & $+0.016$ & $-0.068$ & $-0.040$ & $-0.089$ & $-0.060$ & $-0.004$ \\
+ &  &  & 2\,000 & $+0.001$ & $+0.015$ & $-0.069$ & $-0.047$ &  &  & $-0.002$ \\
+ &  &  & 8\,000 & $+0.003$ & $+0.005$ & $-0.079$ & $-0.060$ &  &  & $-0.001$ \\
+ &  &  & 32\,000 & $+0.001$ & $+0.002$ & $-0.082$ & $-0.055$ &  &  & $-0.003$ \\
+ &  & 20 & 500 & $+0.007$ & $+0.057$ & $-0.041$ & $-0.025$ & $-0.125$ & $-0.073$ & $+0.016$ \\
+ &  &  & 2\,000 & $-0.002$ & $+0.022$ & $-0.068$ & $-0.042$ &  &  & $-0.004$ \\
+ &  &  & 8\,000 & $-0.002$ & $+0.024$ & $-0.075$ & $-0.041$ &  &  & $-0.004$ \\
+ &  &  & 32\,000 & $+0.003$ & $+0.007$ & $-0.094$ & $-0.063$ &  &  & $-0.011$ \\
+\addlinespace[2pt]
+no normalisation & difficulty & 5 & 500 & $-0.013$ & $-0.056$ & $-0.006$ & $+0.021$ & $+0.055$ & $+0.087$ & $-0.169$ \\
+ &  &  & 2\,000 & $-0.012$ & $-0.076$ & $+0.025$ & $+0.048$ &  &  & $-0.161$ \\
+ &  &  & 8\,000 & $-0.009$ & $-0.067$ & $+0.032$ & $+0.051$ &  &  & $-0.149$ \\
+ &  &  & 32\,000 & $-0.002$ & $-0.009$ & $+0.055$ & $+0.088$ &  &  & $-0.025$ \\
+ &  & 20 & 500 & $-0.007$ & $-0.066$ & $-0.017$ & $0.000$ & $+0.060$ & $+0.098$ & $-0.167$ \\
+ &  &  & 2\,000 & $-0.013$ & $-0.097$ & $+0.003$ & $+0.010$ &  &  & $-0.236$ \\
+ &  &  & 8\,000 & $-0.012$ & $-0.091$ & $+0.019$ & $+0.040$ &  &  & $-0.259$ \\
+ &  &  & 32\,000 & $-0.009$ & $-0.106$ & $+0.040$ & $+0.063$ &  &  & $-0.213$ \\
+\addlinespace[2pt]
+ & shuffled & 5 & 500 & $0.000$ & $+0.002$ & $-0.014$ & $-0.006$ & $0.000$ & $0.000$ & $0.000$ \\
+ &  &  & 2\,000 & $-0.002$ & $-0.011$ & $-0.020$ & $-0.008$ &  &  & $0.000$ \\
+ &  &  & 8\,000 & $-0.002$ & $-0.010$ & $-0.018$ & $-0.012$ &  &  & $0.000$ \\
+ &  &  & 32\,000 & $-0.001$ & $-0.002$ & $-0.001$ & $0.000$ &  &  & $0.000$ \\
+ &  & 20 & 500 & $+0.004$ & $+0.014$ & $0.000$ & $-0.004$ & $0.000$ & $0.000$ & $-0.001$ \\
+ &  &  & 2\,000 & $0.000$ & $+0.002$ & $-0.016$ & $-0.013$ &  &  & $0.000$ \\
+ &  &  & 8\,000 & $-0.001$ & $-0.011$ & $-0.028$ & $-0.005$ &  &  & $0.000$ \\
+ &  &  & 32\,000 & $-0.002$ & $-0.010$ & $-0.016$ & $-0.005$ &  &  & $0.000$ \\
+\addlinespace[2pt]
+ & reversed & 5 & 500 & $+0.007$ & $+0.036$ & $-0.058$ & $-0.042$ & $-0.089$ & $-0.060$ & $+0.046$ \\
+ &  &  & 2\,000 & $+0.002$ & $+0.012$ & $-0.077$ & $-0.052$ &  &  & $+0.025$ \\
+ &  &  & 8\,000 & $+0.001$ & $+0.004$ & $-0.088$ & $-0.064$ &  &  & $+0.008$ \\
+ &  &  & 32\,000 & $+0.001$ & $+0.002$ & $-0.084$ & $-0.057$ &  &  & $+0.001$ \\
+ &  & 20 & 500 & $+0.008$ & $+0.046$ & $-0.018$ & $-0.013$ & $-0.125$ & $-0.073$ & $+0.057$ \\
+ &  &  & 2\,000 & $+0.004$ & $+0.033$ & $-0.052$ & $-0.047$ &  &  & $+0.046$ \\
+ &  &  & 8\,000 & $+0.003$ & $+0.030$ & $-0.083$ & $-0.044$ &  &  & $+0.038$ \\
+ &  &  & 32\,000 & $+0.003$ & $+0.009$ & $-0.100$ & $-0.064$ &  &  & $+0.007$ \\
+\addlinespace[2pt]
+\end{longtable}}
+
+\paragraph{Gradient noise} Table~\ref{tab:s-grad} checks Proposition~2. For $N=1000$, $|B|=128$ and $m=4$ the gradients of all objects were computed at two states of a class-weighted network, and the variance formulas were compared with 2000 simulated steps per mechanism.
+\begin{table}[H]
+\centering
+\caption{Variance of the stochastic gradient (trace) with loss weights and with copies, formula and simulation, means over five repetitions. Proposition~2 puts the change of sign of the minority part at $\varphi N/N_1=m=4$.}
+\label{tab:s-grad}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{loss weights} & \multicolumn{2}{c}{copies} & \multicolumn{2}{c}{ratio} & \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Network & $N_0/N_1$ & formula & simulated & formula & simulated & formula & simulated & $\varphi N/N_1$ \\
+\midrule
+after 1 step & 2 & 0.0129 & 0.0128 & 0.0074 & 0.0073 & 1.74 & 1.76 & 2.6 \\
+ & 3 & 0.0146 & 0.0149 & 0.0053 & 0.0053 & 2.76 & 2.81 & 3.5 \\
+ & 5 & 0.0197 & 0.0200 & 0.0042 & 0.0042 & 4.70 & 4.79 & 5.2 \\
+ & 10 & 0.0316 & 0.0317 & 0.0030 & 0.0030 & 10.59 & 10.62 & 9.6 \\
+ & 20 & 0.0604 & 0.0607 & 0.0025 & 0.0025 & 24.44 & 24.60 & 18.3 \\
+ & 40 & 0.1156 & 0.1154 & 0.0023 & 0.0023 & 50.48 & 50.33 & 35.8 \\
+\addlinespace[2pt]
+after 1000 steps & 2 & 0.4776 & 0.4777 & 0.5704 & 0.5700 & 0.88 & 0.87 & 2.6 \\
+ & 3 & 0.3839 & 0.3757 & 0.4085 & 0.4075 & 0.96 & 0.94 & 3.5 \\
+ & 5 & 0.5397 & 0.5441 & 0.4513 & 0.4304 & 1.10 & 1.13 & 5.2 \\
+ & 10 & 0.1737 & 0.1739 & 0.1516 & 0.1508 & 1.19 & 1.20 & 9.6 \\
+ & 20 & 0.2939 & 0.2885 & 0.1411 & 0.1418 & 1.63 & 1.61 & 18.3 \\
+ & 40 & 0.0705 & 0.0704 & 0.0609 & 0.0612 & 1.24 & 1.24 & 35.8 \\
+\addlinespace[2pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Pairs ordered differently} For two models of the same test fold, Table~\ref{tab:s-pairs} counts the pairs of a minority and a majority object that the models order differently; a tie in one of them counts one half. The noise level is the same count for two seeds of one pipeline, averaged over both pipelines; between pipelines, runs with different seeds are compared. For equal seeds the count splits into pairs gained and lost by the first pipeline, whose difference is the difference in AUC. Top-$k$ agreement is the overlap of the $k$ highest scores, $k$ being the number of minority objects in the test fold; objects tied at the cut share the remaining places.
+\begin{table}[H]
+\centering
+\caption{Pairs ordered differently (\%) and top-$k$ agreement (\%), means over datasets; $p$: Wilcoxon test of the difference to the noise level.}
+\label{tab:s-pairs}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{pairs ordered differently} & \multicolumn{2}{c}{equal seeds} & \multicolumn{3}{c}{top-$k$ agreement} \\ \cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(l){9-11}
+Data & Pipelines & between & seeds & excess & $p$ & gained & lost & between & seeds & $p$ \\
+\midrule
+KEEL & iw-BCE($\dt$) vs iw-BCE(uniform) & 11.3 & 11.2 & $+0.1$ & .075 & 4.7 & 4.8 & 76.2 & 76.9 & $<$.001 \\
+ & iw-BCE($\dt$) vs iw-BCE(shuffled $\dt$) & 11.7 & 11.4 & $+0.3$ & .004 & 5.1 & 5.1 & 75.8 & 76.4 & .001 \\
+ & iw-BCE($\dt$) vs iw-BCE(reversed $\dt$) & 12.1 & 11.3 & $+0.7$ & $<$.001 & 5.4 & 5.4 & 74.7 & 77.7 & $<$.001 \\
+ & iw-BCE(uniform) vs wBCE & 12.0 & 11.6 & $+0.4$ & $<$.001 & 5.8 & 5.0 & 73.9 & 75.8 & $<$.001 \\
+ & iw-BCE($\dt$) vs iw-loss($\dt$) & 12.1 & 11.7 & $+0.4$ & $<$.001 & 5.8 & 5.1 & 72.3 & 74.7 & $<$.001 \\
+ & iw-BCE($\dt$) vs RF (cw) & 13.9 & 7.9 & $+6.0$ & $<$.001 & 6.0 & 7.9 & 61.9 & 82.6 & $<$.001 \\
+\addlinespace[2pt]
+Ind. & iw-BCE($\dt$) vs iw-BCE(uniform) & 7.1 & 7.0 & $+0.1$ & .014 & 3.0 & 3.1 & 85.9 & 86.4 & .032 \\
+ & iw-BCE($\dt$) vs iw-BCE(shuffled $\dt$) & 7.3 & 7.2 & $+0.1$ & .054 & 3.2 & 3.1 & 85.5 & 85.8 & .243 \\
+ & iw-BCE($\dt$) vs iw-BCE(reversed $\dt$) & 7.7 & 7.1 & $+0.6$ & $<$.001 & 3.5 & 3.3 & 85.2 & 86.4 & .003 \\
+ & iw-BCE(uniform) vs wBCE & 7.1 & 7.0 & $+0.1$ & .092 & 3.2 & 3.0 & 85.7 & 86.2 & .011 \\
+ & iw-BCE($\dt$) vs iw-loss($\dt$) & 7.2 & 7.1 & $+0.2$ & .011 & 3.2 & 3.0 & 84.1 & 84.9 & $<$.001 \\
+ & iw-BCE($\dt$) vs RF (cw) & 7.9 & 4.4 & $+3.4$ & $<$.001 & 2.9 & 4.9 & 80.8 & 90.6 & $<$.001 \\
+\addlinespace[2pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Where the changes occur} Table~\ref{tab:s-band} splits the test objects by the estimated posterior $\hat p$ computed from the training fold. The bands only approximate the sets $\mathcal B$ and $\mathcal B_{\mathrm{rev}}$ of the theory, which are defined by the true posterior.
+\begin{table}[H]
+\centering
+\caption{Copies in the batch, four allocations: share (\%) of the minority objects of a band that are among the $k$ highest scores of their fold, and share of the minority and majority objects labelled as minority at threshold 0.5; objects pooled over datasets, folds and seeds.}
+\label{tab:s-band}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{minority in the top $k$, $\hat p$} & \multicolumn{4}{c}{TPR, $\hat p$} & \multicolumn{4}{c}{FPR, $\hat p$} \\ \cmidrule(lr){3-6}\cmidrule(lr){7-10}\cmidrule(l){11-14}
+Data & Allocation & $<\frac14$ & $[\frac14,\frac12)$ & $[\frac12,\frac34)$ & $\ge\frac34$ & $<\frac14$ & $[\frac14,\frac12)$ & $[\frac12,\frac34)$ & $\ge\frac34$ & $<\frac14$ & $[\frac14,\frac12)$ & $[\frac12,\frac34)$ & $\ge\frac34$ \\
+\midrule
+KEEL & difficulty & 12.3 & 21.6 & 54.1 & 86.6 & 15.5 & 27.3 & 62.4 & 94.0 & 0.3 & 2.2 & 11.5 & 50.0 \\
+ & equal & 12.9 & 20.2 & 53.9 & 89.8 & 17.1 & 26.4 & 61.6 & 94.2 & 0.2 & 2.1 & 11.2 & 49.9 \\
+ & shuffled & 12.3 & 19.6 & 54.4 & 89.9 & 15.8 & 24.9 & 61.2 & 93.8 & 0.2 & 1.8 & 10.8 & 48.1 \\
+ & reversed & 13.3 & 17.6 & 55.6 & 91.3 & 14.8 & 21.1 & 60.3 & 93.6 & 0.1 & 1.4 & 10.0 & 46.7 \\
+ & \emph{share of the class} &  &  &  &  & 4 & 18 & 39 & 39 & 39 & 38 & 20 & 2 \\
+\addlinespace[2pt]
+Ind. & difficulty & 22.9 & 52.9 & 68.9 & 88.9 & 30.3 & 55.8 & 72.6 & 91.5 & 0.3 & 1.7 & 18.4 & 30.5 \\
+ & equal & 25.2 & 52.1 & 68.7 & 90.5 & 31.2 & 55.1 & 72.0 & 92.4 & 0.3 & 1.5 & 17.9 & 31.6 \\
+ & shuffled & 26.2 & 52.5 & 68.9 & 90.4 & 29.8 & 54.6 & 71.9 & 91.7 & 0.3 & 1.4 & 17.3 & 29.2 \\
+ & reversed & 24.8 & 51.7 & 69.2 & 90.8 & 27.6 & 53.5 & 71.1 & 91.4 & 0.2 & 1.2 & 16.7 & 28.6 \\
+ & \emph{share of the class} &  &  &  &  & 3 & 20 & 40 & 37 & 36 & 51 & 10 & 2 \\
+\addlinespace[2pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Predicted and observed shift} For every fold, the plug-in rule labels a test object as minority if $c(\hat p)\,\hat p/(1-\hat p)\ge1$, with $c$ from the allocation weights of the training fold; Table~\ref{tab:s-plug} compares the resulting change of the rates with that of the networks.
+\begin{table}[H]
+\centering
+\caption{Shift of TPR and FPR between two allocations: predicted by the plug-in rule, observed for the networks at threshold 0.5, and one-sided Spearman correlation of the two over datasets.}
+\label{tab:s-plug}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{TPR} & \multicolumn{4}{c}{FPR} \\ \cmidrule(lr){3-6}\cmidrule(l){7-10}
+Data & Allocations & predicted & observed & $\varrho$ & $p$ & predicted & observed & $\varrho$ & $p$ \\
+\midrule
+KEEL & difficulty $-$ equal & $+0.087$ & $+0.001$ & $-0.04$ & .610 & $+0.138$ & $+0.001$ & $+0.08$ & .285 \\
+KEEL & difficulty $-$ reversed & $+0.158$ & $+0.011$ & $-0.15$ & .861 & $+0.190$ & $+0.008$ & $-0.05$ & .640 \\
+Ind. & difficulty $-$ equal & $+0.045$ & $-0.001$ & $+0.19$ & .189 & $+0.082$ & $+0.001$ & $-0.07$ & .632 \\
+Ind. & difficulty $-$ reversed & $+0.075$ & $+0.009$ & $+0.48$ & .011 & $+0.119$ & $+0.006$ & $-0.06$ & .610 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Training trajectories} Table~\ref{tab:s-traj} follows three networks per fold (difficulty, equal and reversed allocation; 56 KEEL datasets, 10 folds, two seeds) from 10 to 3000 steps.
+\begin{table}[H]
+\centering
+\caption{Training trajectories on KEEL: recall and false-positive rate on the training part (\%), AUC and AP on the test part for equal multiplicities; difference between allocations on the test part at threshold 0.5.}
+\label{tab:s-traj}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}rrrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{equal multiplicities} & \multicolumn{4}{c}{difficulty $-$ reversed} & \multicolumn{4}{c}{difficulty $-$ equal} \\ \cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+Steps & train TPR & train FPR & AUC & AP & TPR & FPR & AUC & AP & TPR & FPR & AUC & AP \\
+\midrule
+10 & 87.8 & 16.1 & 0.829 & 0.461 & $+0.069$ & $+0.057$ & $+0.002$ & $-0.017$ & $+0.021$ & $+0.032$ & $-0.005$ & $-0.018$ \\
+20 & 92.4 & 10.9 & 0.841 & 0.484 & $+0.046$ & $+0.039$ & $+0.003$ & $-0.038$ & $+0.005$ & $+0.018$ & $-0.004$ & $-0.032$ \\
+50 & 95.1 & 7.5 & 0.854 & 0.510 & $+0.038$ & $+0.025$ & $-0.002$ & $-0.036$ & $+0.004$ & $+0.010$ & $-0.003$ & $-0.030$ \\
+100 & 96.1 & 5.9 & 0.859 & 0.523 & $+0.031$ & $+0.019$ & $-0.001$ & $-0.031$ & $+0.003$ & $+0.007$ & $-0.003$ & $-0.025$ \\
+200 & 97.4 & 4.3 & 0.852 & 0.519 & $+0.019$ & $+0.014$ & $0.000$ & $-0.027$ & $-0.001$ & $+0.003$ & $+0.001$ & $-0.014$ \\
+300 & 98.4 & 3.3 & 0.850 & 0.523 & $+0.015$ & $+0.011$ & $0.000$ & $-0.024$ & $+0.001$ & $+0.002$ & $+0.001$ & $-0.013$ \\
+600 & 99.5 & 1.6 & 0.848 & 0.525 & $+0.010$ & $+0.006$ & $+0.006$ & $-0.017$ & $+0.002$ & $+0.002$ & $+0.001$ & $-0.011$ \\
+1\,000 & 99.9 & 0.9 & 0.845 & 0.523 & $+0.006$ & $+0.003$ & $+0.005$ & $-0.011$ & $+0.003$ & $+0.001$ & $+0.002$ & $-0.008$ \\
+2\,000 & 100.0 & 0.4 & 0.842 & 0.521 & $+0.001$ & $+0.001$ & $+0.006$ & $-0.009$ & $-0.004$ & $0.000$ & $-0.001$ & $-0.008$ \\
+3\,000 & 100.0 & 0.2 & 0.839 & 0.519 & $-0.002$ & $+0.001$ & $+0.002$ & $-0.010$ & $-0.004$ & $0.000$ & $+0.003$ & $-0.006$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+

@@ -1,0 +1,18 @@
+\begin{table}[!tbp]
+\centering
+\caption{Share of runs (\%) with a single predicted class at $t_G$ on KEEL, by the training objects and the number of steps of the final model and by its seed: the same as that of the inner models (three pairs) or another one (six pairs). The inner models see two thirds of the objects; steps: as many as in the inner models or as many as the training set of the refitted model prescribes. The last row is the usual refitted model. Tests are in the text and in Supplementary Section~S15.}
+\label{tab:factorial}
+\scriptsize
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\multicolumn{2}{@{}l}{Final model} & \multicolumn{4}{c}{same seed} & \multicolumn{4}{c}{another seed} \\ \cmidrule(r){1-2}\cmidrule(lr){3-6}\cmidrule(l){7-10}
+objects & steps & wBCE & iw-loss & uniform & $\dt$ & wBCE & iw-loss & uniform & $\dt$ \\
+\midrule
+2/3 & inner & 18.8 & 18.6 & 20.0 & 18.9 & 30.3 & 30.5 & 32.5 & 33.5 \\
+all & inner & 28.7 & 33.4 & 10.4 & 7.1 & 35.4 & 38.6 & 29.5 & 26.9 \\
+2/3 & full & 11.9 & 11.3 & 11.4 & 11.8 & 19.5 & 19.7 & 19.7 & 20.5 \\
+all & full & 13.4 & 13.6 & 5.7 & 4.3 & 20.7 & 21.2 & 18.3 & 17.5 \\
+\bottomrule
+\end{tabular}
+\end{table}

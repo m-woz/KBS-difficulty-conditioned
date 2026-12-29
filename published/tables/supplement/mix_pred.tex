@@ -1,0 +1,30 @@
+\begin{table}[H]
+\centering
+\caption{Change of four measures against equal multiplicities predicted from the log-odds, separate samples for the fit and the evaluation; MAE over the 32 cells (mixture and $N$). Map and residuals of the equal allocation (as in P9); the same map with the residuals of the network itself; map of the network with the residuals of the equal allocation. $p$: one-sided Wilcoxon test over the eight mixtures that the second error is smaller than the first (P14b concerns AP of the difficulty allocation).}
+\label{tab:s-mixpred}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lllrrrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{equal, equal} & \multicolumn{2}{c}{own residuals} & \multicolumn{2}{c}{own map} & no change & \\ \cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Embedding & Allocation & Measure & observed & pred. & MAE & pred. & MAE & pred. & MAE & MAE & $p$ \\
+\midrule
+unit length & difficulty & AP & $-.086$ & $-.140$ & .055 & $-.161$ & .076 & $-.091$ & .034 & .086 & $>$.99 \\
+ &  & AUC & $-.011$ & $-.026$ & .016 & $-.034$ & .023 & $-.018$ & .013 & .011 & $>$.99 \\
+ &  & TPR & $+.028$ & $+.024$ & .018 & $+.027$ & .016 & $+.021$ & .014 & .036 & .422 \\
+ &  & FPR & $+.043$ & $+.050$ & .014 & $+.062$ & .020 & $+.026$ & .018 & .043 & .961 \\
+ & reversed & AP & $+.018$ & $-.003$ & .021 & $-.009$ & .027 & $+.001$ & .018 & .018 & .973 \\
+ &  & AUC & $+.002$ & $-.055$ & .057 & $-.045$ & .047 & $-.032$ & .034 & .006 & .004 \\
+ &  & TPR & $-.073$ & $-.094$ & .033 & $-.113$ & .042 & $-.050$ & .023 & .073 & $>$.99 \\
+ &  & FPR & $-.047$ & $-.051$ & .010 & $-.060$ & .014 & $-.032$ & .015 & .047 & $>$.99 \\
+no normalisation & difficulty & AP & $-.071$ & $-.188$ & .118 & $-.293$ & .222 & $-.043$ & .036 & .071 & $>$.99 \\
+ &  & AUC & $-.010$ & $-.051$ & .041 & $-.109$ & .099 & $-.004$ & .008 & .010 & $>$.99 \\
+ &  & TPR & $+.019$ & $+.014$ & .041 & $+.012$ & .045 & $+.013$ & .011 & .031 & .844 \\
+ &  & FPR & $+.040$ & $+.093$ & .056 & $+.167$ & .128 & $+.021$ & .022 & .041 & $>$.99 \\
+ & reversed & AP & $+.021$ & $+.033$ & .014 & $+.037$ & .018 & $-.102$ & .123 & .021 & $>$.99 \\
+ &  & AUC & $+.003$ & $+.008$ & .006 & $+.013$ & .010 & $-.045$ & .049 & .004 & $>$.99 \\
+ &  & TPR & $-.070$ & $-.131$ & .063 & $-.141$ & .072 & $-.041$ & .030 & .070 & $>$.99 \\
+ &  & FPR & $-.048$ & $-.070$ & .022 & $-.072$ & .025 & $+.031$ & .079 & .048 & $>$.99 \\
+\bottomrule
+\end{tabular}
+\end{table}

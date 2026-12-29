@@ -1,0 +1,30 @@
+\begin{table}[!tbp]
+\centering
+\caption{Results on the 56 KEEL datasets and the 23 independent tasks for 13 of the 26 pipelines (all: Supplementary Section~S8). Means over datasets, usual reduction of the loss. G: G-mean at the transferred threshold $t_G$ (rule A) and with the vote of the inner models with own thresholds (rule C); F1 at the transferred $t_F$; fail: share of runs (\%) in which $t_G$ labels all objects as one class; cw: class weights. Bold: best value of all 26 pipelines.}
+\label{tab:main}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrrrrr@{\hspace{8pt}}rrrrrr@{}}
+\toprule
+ & \multicolumn{6}{c}{KEEL (56)} & \multicolumn{6}{c}{Independent (23)} \\ \cmidrule(r){2-7}\cmidrule(l){8-13}
+ & & & \multicolumn{2}{c}{G} & & & & & \multicolumn{2}{c}{G} & & \\ \cmidrule(lr){4-5}\cmidrule(lr){10-11}
+Pipeline & AUC & AP & A & C & F1 & fail & AUC & AP & A & C & F1 & fail \\
+\midrule
+plain & .819 & .495 & .457 & .735 & .404 & 36.6 & .894 & .723 & .771 & .850 & .695 & 5.8 \\
+wBCE & .840 & .516 & .648 & .751 & .465 & 10.5 & .905 & .732 & .815 & .864 & .701 & 4.8 \\
+iw-loss($\dt$) & .840 & .501 & .643 & .752 & .446 & 11.3 & .904 & .723 & .820 & .861 & .689 & 3.9 \\
+iw-BCE(uniform) & .849 & .524 & .649 & .757 & \textbf{.490} & 6.2 & .907 & .738 & .831 & .864 & .720 & 2.2 \\
+iw-BCE($\dt$) & .848 & .514 & .662 & .755 & .481 & 4.8 & .906 & .732 & .832 & .863 & .714 & 1.9 \\
+iw-BCE(shuffled $\dt$) & .848 & .524 & .635 & .758 & .480 & 7.6 & .905 & .739 & .814 & .864 & .708 & 4.2 \\
+iw-BCE(reversed $\dt$) & .847 & \textbf{.535} & .623 & .755 & \textbf{.490} & 9.2 & .904 & .738 & .817 & .864 & .719 & 3.0 \\
+\addlinespace[2pt]
+SMOTE$\to$net & .843 & .520 & .635 & .752 & .480 & 5.5 & .905 & .739 & .816 & .864 & .717 & 2.2 \\
+LA & .838 & .517 & .645 & .751 & .456 & 9.8 & .904 & .737 & .820 & .862 & .702 & 3.3 \\
+LDAM-DRW & .813 & .478 & .645 & .734 & .434 & 9.5 & .893 & .712 & .791 & .857 & .684 & 5.2 \\
+\addlinespace[2pt]
+RF (cw) & \textbf{.867} & .533 & \textbf{.785} & .764 & .488 & 0.0 & .926 & \textbf{.773} & .879 & .879 & \textbf{.745} & 0.0 \\
+SVM & .838 & .531 & .757 & .749 & \textbf{.490} & 0.0 &  &  &  &  &  &  \\
+LightGBM (cw) & .850 & .503 & .754 & .739 & .456 & 0.3 & .920 & .767 & .868 & .876 & .740 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}

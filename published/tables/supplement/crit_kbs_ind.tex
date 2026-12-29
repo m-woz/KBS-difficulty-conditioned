@@ -1,0 +1,28 @@
+\begin{table}[H]
+\centering
+\caption{Thresholds chosen by inner cross-validation for the reported criterion, independent tasks. $F_\beta$; mean rank and mean of the normalised expected cost $\mathrm{NEC}_c=\frac{\pi_0\mathrm{FPR}+c\,\pi_1\mathrm{FNR}}{\min(\pi_0,c\,\pi_1)}$ of the test fold (a missed minority object costs $c$ false alarms; 1 is the cost of the better constant classifier). All 14 pipelines are ranked together, average ranks for ties, so each rank column sums to 105.}
+\label{tab:s-crit-kbs_ind}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}lrrr@{\hspace{7pt}}rrrrrr@{\hspace{7pt}}rrrrrr@{}}
+\toprule
+ & & & & \multicolumn{6}{c}{mean rank of the cost, $c=$} & \multicolumn{6}{c}{mean cost, $c=$} \\ \cmidrule(r){5-10}\cmidrule(l){11-16}
+Pipeline & $F_{1/2}$ & F1 & $F_2$ & 1 & 2 & 5 & 10 & 20 & 50 & 1 & 2 & 5 & 10 & 20 & 50 \\
+\midrule
+plain & 0.707 & 0.695 & 0.714 & 6.9 & 9.4 & 11.5 & 11.0 & 10.9 & 10.6 & 0.52 & 0.45 & 0.43 & 0.51 & 0.72 & 1.45 \\
+wBCE & 0.694 & 0.701 & 0.741 & 9.3 & 10.1 & 9.3 & 8.8 & 8.1 & 8.2 & 0.58 & 0.46 & 0.40 & 0.47 & 0.67 & 1.35 \\
+iw-loss($\dt$) & 0.671 & 0.689 & 0.739 & 10.2 & 10.1 & 9.5 & 9.0 & 8.4 & 7.3 & 0.60 & 0.49 & 0.41 & 0.47 & 0.66 & 1.30 \\
+iw-BCE(uniform) & 0.704 & 0.720 & 0.752 & 8.5 & 7.1 & 6.8 & 7.8 & 8.4 & 9.7 & 0.54 & 0.42 & 0.37 & 0.46 & 0.68 & 1.45 \\
+iw-BCE($\dt$) & 0.690 & 0.714 & 0.751 & 8.0 & 7.3 & 6.7 & 8.0 & 8.5 & 8.9 & 0.54 & 0.43 & 0.37 & 0.45 & 0.68 & 1.42 \\
+iw-BCE(shuffled $\dt$) & 0.711 & 0.708 & 0.745 & 8.6 & 7.5 & 8.0 & 8.3 & 8.4 & 8.9 & 0.55 & 0.45 & 0.40 & 0.46 & 0.68 & 1.40 \\
+iw-BCE(reversed $\dt$) & 0.719 & 0.719 & 0.746 & 7.0 & 6.6 & 7.9 & 8.4 & 8.7 & 9.7 & 0.53 & 0.42 & 0.39 & 0.47 & 0.68 & 1.42 \\
+iw-BCE(kNN) & 0.703 & 0.713 & 0.749 & 8.5 & 7.9 & 6.4 & 7.2 & 7.3 & 8.2 & 0.54 & 0.43 & 0.38 & 0.45 & 0.68 & 1.43 \\
+SMOTE$\to$net & 0.720 & 0.717 & 0.740 & 7.4 & 7.6 & 8.0 & 9.4 & 10.5 & 10.8 & 0.53 & 0.44 & 0.39 & 0.48 & 0.75 & 1.62 \\
+LA & 0.679 & 0.702 & 0.745 & 7.8 & 7.3 & 8.2 & 8.0 & 7.4 & 6.9 & 0.54 & 0.44 & 0.40 & 0.47 & 0.66 & 1.35 \\
+LDAM-DRW & 0.640 & 0.684 & 0.739 & 10.0 & 10.8 & 10.4 & 9.5 & 9.0 & 7.2 & 0.56 & 0.45 & 0.43 & 0.45 & 0.51 & 0.65 \\
+RF (cw) & 0.748 & 0.745 & 0.799 & 4.2 & 4.5 & 3.5 & 2.9 & 2.7 & 2.2 & 0.45 & 0.38 & 0.31 & 0.30 & 0.35 & 0.46 \\
+SMOTE$\to$RF & 0.746 & 0.744 & 0.799 & 4.4 & 4.6 & 3.9 & 2.8 & 2.8 & 2.5 & 0.46 & 0.38 & 0.31 & 0.29 & 0.34 & 0.44 \\
+LightGBM (cw) & 0.744 & 0.740 & 0.789 & 4.3 & 4.2 & 4.9 & 3.8 & 3.9 & 4.0 & 0.46 & 0.38 & 0.33 & 0.32 & 0.37 & 0.47 \\
+\bottomrule
+\end{tabular}
+\end{table}

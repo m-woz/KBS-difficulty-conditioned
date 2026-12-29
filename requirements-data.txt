@@ -1,0 +1,5 @@
+# only for preparing the new tasks and the embeddings (python reproduce.py data new | texts | images)
+rdatasets==0.2.10
+onnx
+onnxruntime
+opencv-python-headless

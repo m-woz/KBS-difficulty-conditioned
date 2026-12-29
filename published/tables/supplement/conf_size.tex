@@ -1,0 +1,25 @@
+\begin{table}[H]
+\centering
+\caption{Results by the mean number of minority objects in the training part of a fold (not planned, added after C2 had failed). Constant divisor. Advantage of copies over loss weights in F1($t_F$) with a normalised embedding and its difference to the network without normalisation, both averaged over the two kinds of weights, with 95\% CI and exact two-sided $p$ without correction; gain in G-mean of the vote with the common threshold and share of single-class runs at $t_G$, both averaged over the four normalised networks.}
+\label{tab:s-confsize}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}llrrcrrcrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{copies $-$ loss weights} & \multicolumn{3}{c}{difference by normalisation} & vote & one class \\ \cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-10}\cmidrule(l){11-11}
+Data & Minority objects & tasks & mean & 95\% CI & $p$ & mean & 95\% CI & $p$ & gain & (\%) \\
+\midrule
+KEEL & fewer than 20 & 35 & $+.039$ & [$+.022$, $+.057$] & $<$.001 & $+.030$ & [$+.013$, $+.047$] & .003 & $+.112$ & 10.5 \\
+ & 20 to 49 & 15 & $+.014$ & [$-.004$, $+.032$] & .188 & $+.015$ & [$-.006$, $+.035$] & .229 & $+.094$ & 9.5 \\
+ & 50 or more & 6 & $+.002$ & [$-.005$, $+.009$] & .688 & $+.003$ & [$-.008$, $+.013$] & .688 & $+.016$ & 1.2 \\
+\addlinespace[2pt]
+Independent & fewer than 20 & 6 & $+.032$ & [$-.005$, $+.068$] & .031 & $+.035$ & [$+.009$, $+.061$] & .031 & $+.069$ & 6.2 \\
+ & 20 to 49 & 7 & $+.024$ & [$-.001$, $+.048$] & .078 & $+.020$ & [$-.002$, $+.042$] & .109 & $+.043$ & 5.6 \\
+ & 50 or more & 10 & $+.009$ & [$-.002$, $+.019$] & .275 & $+.003$ & [$-.002$, $+.007$] & .492 & $+.021$ & 0.8 \\
+\addlinespace[2pt]
+New tasks & fewer than 20 & 12 & $+.025$ & [$-.006$, $+.057$] & .077 & $+.023$ & [$-.006$, $+.052$] & .151 & $+.079$ & 8.5 \\
+ & 20 to 49 & 29 & $+.016$ & [$+.002$, $+.031$] & .131 & $+.015$ & [$+.001$, $+.029$] & .037 & $+.068$ & 8.4 \\
+ & 50 or more & 42 & $.000$ & [$-.005$, $+.005$] & .656 & $-.001$ & [$-.005$, $+.003$] & .457 & $+.033$ & 1.9 \\
+\bottomrule
+\end{tabular}
+\end{table}

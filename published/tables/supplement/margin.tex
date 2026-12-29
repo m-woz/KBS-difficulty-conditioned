@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\caption{Differences in AP: equivalence tests (TOST) with the prespecified margin of 0.02 and with 0.01.}
+\label{tab:s-margin}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrcrr@{}}
+\toprule
+Data & Difference & mean & 90\% CI & $p_{\mathrm{eq}}$, $\pm0.02$ & $p_{\mathrm{eq}}$, $\pm0.01$ \\
+\midrule
+KEEL & iw-BCE($\dt$) $-$ iw-BCE(uniform) & $-.0101$ & [$-.0145$, $-.0057$] & $<$.001 & .514 \\
+ & iw-BCE($\dt$) $-$ iw-BCE(shuffled $\dt$) & $-.0106$ & [$-.0152$, $-.0061$] & $<$.001 & .593 \\
+ & iw-BCE($\dt$) $-$ iw-BCE(reversed $\dt$) & $-.0209$ & [$-.0272$, $-.0145$] & .591 & $>$.99 \\
+ & iw-loss($\dt$) $-$ wBCE & $-.0150$ & [$-.0221$, $-.0080$] & .124 & .881 \\
+ & Gauss($\dt$) $-$ iw-BCE($\dt$) & $-.0015$ & [$-.0042$, $+.0012$] & $<$.001 & $<$.001 \\
+ & MVGen-adv $-$ iw-BCE($\dt$) & $-.0008$ & [$-.0036$, $+.0021$] & $<$.001 & $<$.001 \\
+\addlinespace[2pt]
+Ind. & iw-BCE($\dt$) $-$ iw-BCE(uniform) & $-.0057$ & [$-.0107$, $-.0008$] & $<$.001 & .077 \\
+ & iw-BCE($\dt$) $-$ iw-BCE(shuffled $\dt$) & $-.0065$ & [$-.0117$, $-.0013$] & $<$.001 & .131 \\
+ & iw-BCE($\dt$) $-$ iw-BCE(reversed $\dt$) & $-.0057$ & [$-.0124$, $+.0010$] & $<$.001 & .139 \\
+ & iw-loss($\dt$) $-$ wBCE & $-.0091$ & [$-.0152$, $-.0030$] & .003 & .400 \\
+\bottomrule
+\end{tabular}
+\end{table}

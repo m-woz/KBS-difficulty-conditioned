@@ -1,0 +1,26 @@
+\begin{table}[H]
+\centering
+\caption{Frozen embeddings by task, mean of the four networks of the design with (unit) and without (none) normalisation, constant divisor: AUC, AP, share of single-class runs at $t_G$, G-mean of the refitted model and of the vote with the common threshold (normalised), share of the majority test objects with $\kappa+1<0.001$; right: change of AP by the difficulty allocation (normalised).}
+\label{tab:s-emb}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{AUC} & \multicolumn{2}{c}{AP} & \multicolumn{2}{c}{one class (\%)} & \multicolumn{3}{c}{G-mean} & near & \multicolumn{2}{c}{$\dt$, AP} \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-11}\cmidrule(lr){12-12}\cmidrule(l){13-14}
+Data & Task & unit & none & unit & none & unit & none & unit & none & vote & $L$ (\%) & copies & loss \\
+\midrule
+Images & apple & .999 & .999 & .991 & .993 & 0.8 & 0.0 & .971 & .980 & .984 & 96.8 & $-.001$ & $-.001$ \\
+ & peach & .999 & .999 & .994 & .997 & 0.0 & 0.0 & .987 & .989 & .989 & 97.7 & $.000$ & $.000$ \\
+ & potato & .991 & .992 & .929 & .952 & 0.0 & 0.0 & .947 & .955 & .958 & 92.6 & $-.006$ & $+.009$ \\
+ & strawberry & 1.000 & 1.000 & 1.000 & 1.000 & 0.0 & 0.0 & .996 & .999 & .998 & 98.1 & $.000$ & $.000$ \\
+\addlinespace[2pt]
+Texts & dlr & .987 & .988 & .884 & .917 & 0.0 & 0.0 & .943 & .948 & .961 & 89.1 & $-.007$ & $-.028$ \\
+ & gnp & .985 & .985 & .919 & .937 & 0.0 & 0.0 & .939 & .948 & .951 & 88.4 & $+.003$ & $-.015$ \\
+ & grain & .988 & .992 & .952 & .977 & 0.0 & 0.0 & .966 & .963 & .968 & 89.9 & $+.003$ & $-.005$ \\
+ & ship & .989 & .989 & .960 & .962 & 0.0 & 0.0 & .953 & .958 & .957 & 90.5 & $-.003$ & $-.004$ \\
+ & sugar & .987 & .988 & .919 & .957 & 0.0 & 0.0 & .950 & .959 & .956 & 91.9 & $-.004$ & $-.008$ \\
+ & trade & .989 & .990 & .961 & .970 & 0.0 & 0.0 & .958 & .959 & .962 & 79.4 & $-.007$ & $+.005$ \\
+ & veg-oil & .970 & .975 & .829 & .854 & 0.0 & 0.0 & .910 & .919 & .926 & 86.5 & $-.003$ & $-.020$ \\
+\bottomrule
+\end{tabular}
+\end{table}

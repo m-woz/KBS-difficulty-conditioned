@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\caption{How the rule for the threshold changes the effect of the mechanism on F1 (copies minus loss weights, normalised embedding) and its interaction with the normalisation, constant divisor. Left: the effect under the rule and its reduction against the transferred threshold; right: the same for the interaction. Mean over datasets, mean over families with 95\% interval, exact test of the reduction. The rows with three refitted models were added after the other results were known.}
+\label{tab:s-rulechange}
+\tiny
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllrrcrrrcr@{}}
+\toprule
+ & & & \multicolumn{4}{c}{effect of the mechanism} & \multicolumn{4}{c}{interaction with the normalisation} \\ \cmidrule(lr){4-7}\cmidrule(l){8-11}
+Data & Rule & Weights & effect & reduction & family mean [95\% CI] & $p$ & interaction & reduction & family mean [95\% CI] & $p$ \\
+\midrule
+KEEL & vote, own thresholds & class & $+.003$ & $+.020$ & $+.012$ [$+.001$, $+.023$] & $<$.001 & $+.004$ & $+.014$ & $+.011$ [$-.003$, $+.023$] & .014 \\
+ &  & object & $+.008$ & $+.027$ & $+.025$ [$+.006$, $+.046$] & .011 & $+.008$ & $+.020$ & $+.018$ [$-.002$, $+.039$] & .092 \\
+ & vote, common threshold & class & $+.002$ & $+.020$ & $+.017$ [$+.008$, $+.026$] & $<$.001 & $+.003$ & $+.015$ & $+.014$ [$+.004$, $+.026$] & .004 \\
+ &  & object & $+.013$ & $+.022$ & $+.023$ [$+.004$, $+.044$] & .020 & $+.008$ & $+.021$ & $+.021$ [$+.005$, $+.039$] & .011 \\
+ & three refitted models & class & $+.011$ & $+.012$ & $+.013$ [$+.005$, $+.022$] & .011 &  &  &  &  \\
+ &  & object & $+.018$ & $+.017$ & $+.019$ [$+.007$, $+.036$] & $<$.001 &  &  &  &  \\
+\addlinespace[2pt]
+Ind. & vote, own thresholds & class & $+.009$ & $+.008$ & $+.007$ [$-.003$, $+.020$] & .119 & $+.005$ & $+.009$ & $+.009$ [$-.001$, $+.020$] & .126 \\
+ &  & object & $+.009$ & $+.012$ & $+.013$ [$.000$, $+.029$] & .061 & $+.004$ & $+.013$ & $+.014$ [$+.001$, $+.029$] & .151 \\
+ & vote, common threshold & class & $+.005$ & $+.012$ & $+.012$ [$+.001$, $+.025$] & .052 & $+.003$ & $+.012$ & $+.012$ [$+.003$, $+.022$] & .014 \\
+ &  & object & $+.009$ & $+.013$ & $+.014$ [$.000$, $+.031$] & .151 & $+.006$ & $+.011$ & $+.013$ [$-.002$, $+.030$] & .286 \\
+ & three refitted models & class & $+.008$ & $+.010$ & $+.010$ [$+.002$, $+.021$] & .038 &  &  &  &  \\
+ &  & object & $+.004$ & $+.017$ & $+.019$ [$+.006$, $+.035$] & .007 &  &  &  &  \\
+\bottomrule
+\end{tabular}
+\end{table}

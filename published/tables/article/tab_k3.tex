@@ -1,0 +1,20 @@
+\begin{table}[!tbp]
+\centering
+\caption{Hypotheses specified before the runs on 23 tasks from 18 other families. Differences are iw-BCE($\dt$) minus the comparator; signs: tasks with the predicted against the opposite sign (the remaining tasks are ties). H1: TOST with margin 0.01; H2--H4: one-sided Wilcoxon tests, zero differences dropped, Holm within a hypothesis. The KEEL columns give the same statistics on the data on which the hypotheses were formed.}
+\label{tab:k3}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llrcrcl@{\hspace{8pt}}rr@{}}
+\toprule
+ & & \multicolumn{5}{c}{Independent tasks} & \multicolumn{2}{c}{KEEL} \\ \cmidrule(r){3-7}\cmidrule(l){8-9}
+ & Measure, comparator & mean & 90\% CI & $p$ & signs & outcome & mean & $p$ \\
+\midrule
+H1 & AUC, shuffled $\dt$ (equivalence) & $+.001$ & [$-.001$, $+.004$] & $<$.001 & -- & supported & $.000$ & $<$.001 \\
+H2 & precision at 0.5, reversed $\dt$ & $-.012$ & [$-.026$, $+.002$] & .145 & 12/7 & not supported & $-.035$ & $<$.001 \\
+ & recall at 0.5, reversed $\dt$ & $+.009$ & [$.000$, $+.017$] & .145 & 13/6 & not supported & $+.011$ & .001 \\
+H3 & one-class runs, shuffled $\dt$ & $-.023$ & [$-.050$, $+.004$] & .156 & 5/1 & not supported & $-.029$ & .002 \\
+ & one-class runs, reversed $\dt$ & $-.012$ & [$-.032$, $+.009$] & .312 & 3/1 & not supported & $-.044$ & .002 \\
+H4 & G($t_G$), shuffled $\dt$ & $+.018$ & [$-.005$, $+.040$] & .069 & 14/8 & not supported & $+.026$ & $<$.001 \\
+\bottomrule
+\end{tabular}
+\end{table}

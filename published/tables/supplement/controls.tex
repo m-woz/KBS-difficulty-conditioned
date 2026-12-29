@@ -1,0 +1,31 @@
+\begin{table}[H]
+\centering
+\caption{Networks of the control runs. $^{c}$: constant divisor of the loss; $^{u}$: embedding without normalisation; chosen: G-mean at $t_G$ and F1 at $t_F$; fail: folds (\%) with a single predicted class at $t_G$; own: threshold chosen for each inner model on its own held-out scores; rate: rate-fixed transfer.}
+\label{tab:s-controls}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrrr@{\hspace{7pt}}rrrrrrrrr@{}}
+\toprule
+ & \multicolumn{9}{c}{KEEL} & \multicolumn{9}{c}{Independent tasks} \\ \cmidrule(r){2-10}\cmidrule(l){11-19}
+ &  & & \multicolumn{2}{c}{0.5} & \multicolumn{3}{c}{chosen} & \multicolumn{2}{c}{G-mean} &  & & \multicolumn{2}{c}{0.5} & \multicolumn{3}{c}{chosen} & \multicolumn{2}{c}{G-mean} \\ \cmidrule(lr){4-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}\cmidrule(lr){13-14}\cmidrule(lr){15-17}\cmidrule(l){18-19}
+Pipeline & AUC & AP & G & F1 & G & F1 & fail & own & rate & AUC & AP & G & F1 & G & F1 & fail & own & rate \\
+\midrule
+wBCE & .840 & .516 & .688 & .486 & .648 & .465 & 10.5 & .717 & .756 & .905 & .732 & .835 & .713 & .815 & .701 & 4.8 & .846 & .862 \\
+iw-loss($\dt$) & .840 & .501 & .687 & .478 & .643 & .446 & 11.3 & .717 & .753 & .904 & .723 & .836 & .708 & .820 & .689 & 3.9 & .844 & .859 \\
+iw-BCE(uniform) & .849 & .524 & .661 & .496 & .649 & .490 & 6.2 & .722 & .760 & .907 & .738 & .829 & .721 & .831 & .720 & 2.2 & .846 & .861 \\
+iw-BCE($\dt$) & .848 & .514 & .659 & .494 & .662 & .481 & 4.8 & .722 & .760 & .906 & .732 & .827 & .719 & .832 & .714 & 1.9 & .846 & .862 \\
+iw-BCE(reversed $\dt$) & .847 & .535 & .658 & .507 & .623 & .490 & 9.2 & .720 & .760 & .904 & .738 & .824 & .724 & .817 & .719 & 3.0 & .846 & .859 \\
+\addlinespace[2pt]
+wBCE$^{c}$ & .843 & .517 & .694 & .483 & .633 & .464 & 13.4 & .718 & .757 & .906 & .731 & .835 & .713 & .809 & .702 & 5.1 & .846 & .860 \\
+iw-loss($\dt$)$^{c}$ & .841 & .501 & .694 & .475 & .628 & .444 & 13.6 & .717 & .753 & .904 & .721 & .835 & .706 & .807 & .689 & 5.4 & .845 & .860 \\
+iw-BCE(uniform)$^{c}$ & .846 & .523 & .658 & .496 & .652 & .486 & 5.7 & .722 & .759 & .908 & .739 & .830 & .723 & .831 & .719 & 2.3 & .847 & .864 \\
+iw-BCE($\dt$)$^{c}$ & .848 & .513 & .661 & .495 & .662 & .479 & 4.3 & .722 & .759 & .906 & .734 & .828 & .719 & .832 & .710 & 1.9 & .846 & .861 \\
+\addlinespace[2pt]
+wBCE$^{u}$ & .823 & .508 & .654 & .488 & .733 & .473 & 0.3 & .698 & .745 & .897 & .736 & .822 & .715 & .851 & .714 & 0.0 & .838 & .856 \\
+iw-loss($\dt$)$^{u}$ & .822 & .502 & .652 & .485 & .736 & .468 & 0.3 & .698 & .746 & .896 & .728 & .822 & .711 & .851 & .710 & 0.0 & .837 & .856 \\
+iw-BCE(uniform)$^{u}$ & .822 & .502 & .632 & .488 & .735 & .475 & 0.2 & .697 & .744 & .898 & .737 & .817 & .717 & .854 & .717 & 0.0 & .839 & .858 \\
+iw-BCE($\dt$)$^{u}$ & .822 & .498 & .629 & .484 & .737 & .476 & 0.2 & .697 & .745 & .897 & .732 & .817 & .716 & .853 & .715 & 0.0 & .839 & .857 \\
+iw-BCE(reversed $\dt$)$^{u}$ & .822 & .506 & .632 & .492 & .735 & .477 & 0.4 & .696 & .744 & .896 & .735 & .813 & .719 & .850 & .714 & 0.0 & .839 & .855 \\
+\bottomrule
+\end{tabular}
+\end{table}

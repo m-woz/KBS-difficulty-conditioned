@@ -1,0 +1,29 @@
+\begin{table}[H]
+\centering
+\caption{Threshold transfer on the independent tasks, with two further rules: $t_G$ moved half-way to 0.5 on the logit scale (shrunk) and $t_G$ applied to the mean test score of the inner models (cross-fit). No refit: mean result of the inner models with their own thresholds. Other columns as in Table~\ref{tab:s-vote-kbs}.}
+\label{tab:s-thr-ind}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{7}{c}{G-mean with threshold} & \multicolumn{2}{c}{one class, $t_G$ (\%)} & \multicolumn{2}{c}{one class (\%)} \\ \cmidrule(r){2-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+Pipeline & 0.5 & $t_G$ & shrunk & cross-fit & no refit & rate & oracle & minority & majority & no refit & rate \\
+\midrule
+plain & 0.777 & 0.771 & 0.787 & 0.804 & 0.831 & 0.844 & 0.871 & 5.7 & 0.1 & 0.0 & 0.0 \\
+wBCE & 0.835 & 0.815 & 0.840 & 0.853 & 0.846 & 0.862 & 0.884 & 4.8 & 0.0 & 0.0 & 0.0 \\
+iw-loss($\dt$) & 0.836 & 0.820 & 0.842 & 0.849 & 0.844 & 0.859 & 0.884 & 3.9 & 0.0 & 0.0 & 0.0 \\
+iw-BCE(uniform) & 0.829 & 0.831 & 0.835 & 0.844 & 0.846 & 0.861 & 0.885 & 2.0 & 0.1 & 0.0 & 0.0 \\
+iw-BCE($\dt$) & 0.827 & 0.832 & 0.834 & 0.848 & 0.846 & 0.862 & 0.885 & 1.7 & 0.1 & 0.0 & 0.0 \\
+iw-BCE(shuffled $\dt$) & 0.826 & 0.814 & 0.833 & 0.848 & 0.846 & 0.860 & 0.884 & 4.1 & 0.1 & 0.0 & 0.0 \\
+iw-BCE(reversed $\dt$) & 0.824 & 0.817 & 0.830 & 0.846 & 0.846 & 0.859 & 0.883 & 3.0 & 0.0 & 0.0 & 0.0 \\
+iw-BCE(kNN) & 0.827 & 0.829 & 0.834 & 0.851 & 0.846 & 0.860 & 0.884 & 2.3 & 0.0 & 0.0 & 0.0 \\
+SMOTE$\to$net & 0.819 & 0.816 & 0.826 & 0.853 & 0.846 & 0.862 & 0.883 & 2.2 & 0.0 & 0.0 & 0.0 \\
+LA & 0.829 & 0.820 & 0.836 & 0.847 & 0.845 & 0.860 & 0.884 & 2.9 & 0.4 & 0.0 & 0.0 \\
+LDAM-DRW & 0.835 & 0.791 & 0.842 & 0.847 & 0.839 & 0.857 & 0.876 & 4.9 & 0.3 & 0.0 & 0.0 \\
+\addlinespace[2pt]
+RF (cw) & 0.744 & 0.879 & 0.846 & 0.881 & 0.866 & 0.879 & 0.898 & 0.0 & 0.0 & 0.0 & 0.1 \\
+SMOTE$\to$RF & 0.815 & 0.881 & 0.865 & 0.883 & 0.867 & 0.882 & 0.900 & 0.0 & 0.0 & 0.0 & 0.0 \\
+LightGBM (cw) & 0.809 & 0.868 & 0.853 & 0.871 & 0.860 & 0.874 & 0.893 & 0.0 & 0.0 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
